@@ -7,10 +7,9 @@ export function Footer() {
         <div className="space-y-1.5 max-w-md">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-foreground text-sm">CourseAI</span>
-            <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded border border-border">Local MVP</span>
           </div>
           <p className="text-xs text-muted leading-relaxed">
-            AI course recommendation & career roadmap platform. Fully local, client-side, deterministic scoring with zero external APIs or tracking.
+            Find the right courses, build relevant skills, and follow a personalized career roadmap.
           </p>
           <p className="text-[11px] text-muted/80">
             Course details, providers, and prices are illustrative sample data for project demonstration.

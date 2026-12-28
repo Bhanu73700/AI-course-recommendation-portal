@@ -25,13 +25,13 @@ const config: Config = {
         danger: "var(--danger)",
       },
       borderRadius: {
-        card: "12px",
+        card: "16px",
         input: "8px",
         button: "8px",
         badge: "9999px",
       },
       maxWidth: {
-        content: "1120px",
+        content: "1280px",
       },
       letterSpacing: {
         tightest: "-0.03em",

@@ -4,27 +4,27 @@
 
 :root {
   --background: #FFFFFF;
-  --surface: #FAFAFA;
-  --border: #E7E7E9;
-  --foreground: #0A0A0B;
-  --muted-text: #6B6B73;
-  --accent: #2F5BFF;
-  --accent-soft: #EEF2FF;
-  --accent-hover: #2247D9;
+  --surface: #F5F6FC;
+  --border: #E1E4EE;
+  --foreground: #171A2B;
+  --muted-text: #5E6579;
+  --accent: #5949D8;
+  --accent-soft: #EEECFF;
+  --accent-hover: #4735C5;
   --success: #16A34A;
   --warning: #D97706;
   --danger: #DC2626;
 }
 
 .dark {
-  --background: #0A0A0B;
-  --surface: #111113;
-  --border: #222226;
-  --foreground: #FAFAFA;
-  --muted-text: #8E8E98;
-  --accent: #6C8CFF;
-  --accent-soft: #141A33;
-  --accent-hover: #5074F5;
+  --background: #1B1D2C;
+  --surface: #151624;
+  --border: #303349;
+  --foreground: #F5F6FC;
+  --muted-text: #A5ABC0;
+  --accent: #937FF6;
+  --accent-soft: #302B4C;
+  --accent-hover: #7962E6;
   --success: #22C55E;
   --warning: #F59E0B;
   --danger: #EF4444;
@@ -35,13 +35,22 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-accent selection:text-white;
+    @apply bg-surface text-foreground antialiased selection:bg-accent selection:text-white;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply tracking-tight font-semibold text-foreground;
   }
+}
+
+.home-hero {
+  background: radial-gradient(ellipse at 85% 20%, #DCD6FF 0%, transparent 48%),
+    radial-gradient(ellipse at 0% 100%, #E3F2FF 0%, transparent 50%), #FDFDFF;
+}
+.dark .home-hero {
+  background: radial-gradient(ellipse at 86% 18%, #39315E 0%, transparent 54%),
+    radial-gradient(ellipse at 0% 100%, #24344A 0%, transparent 50%), #1B1D2C;
 }
 
 /* Reduced motion preference */

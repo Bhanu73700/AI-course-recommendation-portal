@@ -37,30 +37,29 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="max-w-content mx-auto flex h-14 items-center justify-between px-4 sm:px-6">
+      <div className="max-w-content mx-auto flex h-[68px] items-center justify-between px-4 sm:px-6">
         {/* Brand / Logo */}
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="h-7 w-7 rounded-lg bg-accent text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm">
-              CA
+            <div className="h-10 w-10 rounded-xl bg-accent text-white flex items-center justify-center font-bold shadow-sm">
+              <Compass className="h-5 w-5" />
             </div>
             <div className="flex items-baseline gap-1">
-              <span className="font-semibold text-base tracking-tight text-foreground">CourseAI</span>
-              <span className="text-[10px] text-muted font-mono tracking-wider uppercase">MVP</span>
+              <span className="font-bold text-lg tracking-tight text-foreground">CourseAI</span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 text-sm font-medium">
-            {NAV_LINKS.map((link) => {
+          <nav className="hidden xl:flex items-center gap-1 text-sm font-medium">
+            {NAV_LINKS.filter((link) => ["/dashboard", "/courses", "/recommendations", "/roadmap"].includes(link.href)).map((link) => {
               const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-2.5 py-1.5 rounded-button text-xs transition-colors ${
+                  className={`px-3 py-2 rounded-button text-sm transition-colors ${
                     isActive
-                      ? "text-foreground bg-surface font-semibold"
+                      ? "text-accent bg-accent-soft font-semibold"
                       : "text-muted hover:text-foreground hover:bg-surface/60"
                   }`}
                 >
@@ -86,7 +85,7 @@ export function Navbar() {
           </Link>
 
           {/* Track Switcher */}
-          <div className="hidden sm:block">
+          <div className="hidden 2xl:block">
             <TrackSwitcher />
           </div>
 
@@ -104,11 +103,11 @@ export function Navbar() {
           {/* Mobile Sheet Trigger */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden w-8 h-8" aria-label="Open menu">
+              <Button variant="ghost" size="icon" className="w-9 h-9" aria-label="Open menu">
                 <Menu className="h-4 w-4" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72 p-6 flex flex-col justify-between">
+            <SheetContent side="right" className="w-72 p-6 flex flex-col justify-between overflow-y-auto">
               <div className="space-y-6">
                 <SheetHeader className="text-left pb-2 border-b border-border">
                   <SheetTitle className="flex items-center gap-2 text-base">
