@@ -61,11 +61,14 @@ export default function RecommendationsPage() {
   const [tempHours, setTempHours] = React.useState(effectiveAssessment.hoursPerWeek);
   const [tempLevel, setTempLevel] = React.useState<Level>(effectiveAssessment.currentLevel);
 
-  React.useEffect(() => {
-    setTempBudget(effectiveAssessment.budgetUSD);
-    setTempHours(effectiveAssessment.hoursPerWeek);
-    setTempLevel(effectiveAssessment.currentLevel);
-  }, [effectiveAssessment]);
+  const handleAdjustOpenChange = (open: boolean) => {
+    if (open) {
+      setTempBudget(effectiveAssessment.budgetUSD);
+      setTempHours(effectiveAssessment.hoursPerWeek);
+      setTempLevel(effectiveAssessment.currentLevel);
+    }
+    setIsAdjustOpen(open);
+  };
 
   const handleApplyPreferences = () => {
     setAssessment({
@@ -120,7 +123,7 @@ export default function RecommendationsPage() {
         </div>
 
         {/* Adjust Preferences Sheet */}
-        <Sheet open={isAdjustOpen} onOpenChange={setIsAdjustOpen}>
+        <Sheet open={isAdjustOpen} onOpenChange={handleAdjustOpenChange}>
           <SheetTrigger asChild>
             <Button variant="outline" size="sm" className="text-xs gap-1.5 h-9 self-start sm:self-center">
               <SlidersHorizontal className="h-3.5 w-3.5" />
