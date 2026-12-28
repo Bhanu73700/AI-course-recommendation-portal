@@ -12,6 +12,21 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ChatMessage, Course } from "@/types";
 
+function createChatMessage(
+  sender: ChatMessage["sender"],
+  text: string,
+  extra: Pick<ChatMessage, "suggestedCourses" | "quickReplies"> = {},
+): ChatMessage {
+  const now = new Date();
+  return {
+    ...extra,
+    id: `${sender}-${now.getTime()}-${Math.random().toString(36).slice(2)}`,
+    sender,
+    text,
+    timestamp: now.toISOString(),
+  };
+}
+
 export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
   const {
     chatHistory,
@@ -40,12 +55,7 @@ export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
 
     setInput("");
 
-    const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
-      sender: "user",
-      text: textToSend,
-      timestamp: new Date().toISOString(),
-    };
+    const userMsg = createChatMessage("user", textToSend);
     addChatMessage(userMsg);
     setIsTyping(true);
 
@@ -59,14 +69,10 @@ export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
 
       // Simulate a fast natural typing delay (250-400ms)
       setTimeout(() => {
-        const assistantMsg: ChatMessage = {
-          id: `a-${Date.now()}`,
-          sender: "assistant",
-          text: response.text,
-          timestamp: new Date().toISOString(),
+        const assistantMsg = createChatMessage("assistant", response.text, {
           suggestedCourses: response.suggestedCourses,
           quickReplies: response.quickReplies,
-        };
+        });
         addChatMessage(assistantMsg);
         setIsTyping(false);
       }, 350);

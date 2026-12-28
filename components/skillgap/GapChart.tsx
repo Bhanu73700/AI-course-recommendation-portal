@@ -16,12 +16,16 @@ interface GapChartProps {
   analysis: SkillGapAnalysis;
 }
 
-export function GapChart({ analysis }: GapChartProps) {
-  const [isMounted, setIsMounted] = React.useState(false);
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
+export function GapChart({ analysis }: GapChartProps) {
+  const isMounted = React.useSyncExternalStore(
+    subscribeToHydration,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
 
   if (!isMounted) {
     return (
