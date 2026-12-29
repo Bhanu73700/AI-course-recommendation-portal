@@ -43,7 +43,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col font-sans pb-16 lg:pb-0">
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
-        <main id="main-content" className="flex-1 max-w-content mx-auto w-full px-4 sm:px-7 lg:px-10 py-7 sm:py-10">
+        <main id="main-content" className="flex-1 max-w-content mx-auto w-full px-4 sm:px-7 lg:px-10 py-4">
           {children}
         </main>
         <Footer />

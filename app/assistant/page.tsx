@@ -1,38 +1,48 @@
+
 "use client";
 
 import * as React from "react";
+import { Bot, Sparkles, MessageCircle } from "lucide-react";
 import { ChatPanel } from "@/components/assistant/ChatPanel";
-import { Bot, Sparkles, Shield, Cpu, HelpCircle } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default function AssistantPage() {
   return (
-    <div className="space-y-6 max-w-4xl mx-auto h-[calc(100vh-140px)] flex flex-col">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/80 pb-3 flex-shrink-0">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tightest text-foreground">
+    <div className="mx-auto flex h-[calc(100vh-140px)] max-w-5xl flex-col gap-5">
+      {/* Page Header */}
+      <header className="flex flex-col gap-3 border-b border-border/80 pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <div className="mb-1.5 flex flex-wrap items-center gap-2">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/20 bg-accent-soft text-accent">
+              <Bot className="h-5 w-5" />
+            </div>
+
+            <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
               AI Learning Assistant
             </h1>
-            <span className="text-[10px] font-mono uppercase bg-accent-soft text-accent border border-accent/20 px-2 py-0.5 rounded-full font-medium">
-              Demo Engine
-            </span>
+
+            <Badge variant="accent" className="gap-1 text-[10px]">
+              <Sparkles className="h-3 w-3" />
+              AI Powered
+            </Badge>
           </div>
-          <p className="text-xs text-muted">
-            Ask for study advice, skill explanations, framework comparisons, or roadmap clarifications.
+
+          <p className="max-w-2xl text-xs leading-relaxed text-muted sm:text-sm">
+            Your personal learning companion. Get course recommendations,
+            explore career paths, understand skills, and create learning plans.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 text-xs text-muted font-mono bg-surface border border-border px-3 py-1 rounded-full">
-          <Shield className="h-3.5 w-3.5 text-accent" />
-          <span>Transparent Rule-Based Intent Engine</span>
+        <div className="inline-flex w-fit flex-shrink-0 items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-xs text-muted">
+          <MessageCircle className="h-3.5 w-3.5 text-accent" />
+          <span>Personalized learning support</span>
         </div>
-      </div>
+      </header>
 
-      {/* Main Chat Interface */}
-      <div className="flex-1 min-h-0">
+      {/* Chat Interface */}
+      <main className="min-h-0 flex-1">
         <ChatPanel />
-      </div>
+      </main>
     </div>
   );
 }

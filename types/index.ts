@@ -8,41 +8,46 @@ export type TrackId =
   | "cross-platform";
 
 export type Level = "Beginner" | "Intermediate" | "Advanced";
-export type Format = "Video" | "Interactive" | "Text" | "Bootcamp" | "Project-based";
+export type Format =
+  | "Video"
+  | "Interactive"
+  | "Text"
+  | "Bootcamp"
+  | "Project-based";
 
 export interface Course {
   id: string;
   title: string;
-  provider: string;            // e.g. freeCodeCamp, Coursera, Udemy, Google, Meta, YouTube, Udacity
+  provider: string; // e.g. freeCodeCamp, Coursera, Udemy, Google, Meta, YouTube, Udacity
   track: TrackId;
-  subGroup: string;            // e.g. "Jetpack Compose"
+  subGroup: string; // e.g. "Jetpack Compose"
   level: Level;
   format: Format;
-  skills: string[];            // skills taught (lowercase slugs)
-  prerequisites: string[];     // skill slugs
+  skills: string[]; // skills taught (lowercase slugs)
+  prerequisites: string[]; // skill slugs
   durationHours: number;
-  priceUSD: number;            // 0 = free
-  rating: number;              // 0-5
+  priceUSD: number; // 0 = free
+  rating: number; // 0-5
   ratingCount: number;
   language: string;
   hasCertificate: boolean;
   projectsCount: number;
   description: string;
-  outcomes: string[];          // what you will be able to do
-  careerTags: string[];        // role ids this course supports
-  url: string;                 // provider's homepage or search URL, never an invented deep link
+  outcomes: string[]; // what you will be able to do
+  careerTags: string[]; // role ids this course supports
+  url: string; // provider's homepage or search URL, never an invented deep link
   updatedYear: number;
 }
 
 export interface Assessment {
   track: TrackId;
   extraTracks: TrackId[];
-  careerGoal: string;          // role id, e.g. "frontend-developer"
+  careerGoal: string; // role id, e.g. "frontend-developer"
   currentLevel: Level;
   knownSkills: string[];
-  interests: string[];         // sub-groups or topics
-  hoursPerWeek: number;        // 1-40
-  budgetUSD: number;           // 0 = free only
+  interests: string[]; // sub-groups or topics
+  hoursPerWeek: number; // 1-40
+  budgetUSD: number; // 0 = free only
   preferredFormats: Format[];
   deadlineWeeks?: number;
   wantsCertificate: boolean;
@@ -55,7 +60,7 @@ export interface Role {
   summary: string;
   requiredSkills: { skill: string; weight: number; level: 1 | 2 | 3 }[];
   niceToHave: string[];
-  avgSalaryRangeUSD?: [number, number];   // mark as illustrative in the UI
+  avgSalaryRangeUSD?: [number, number]; // mark as illustrative in the UI
 }
 
 export interface ScoreBreakdown {
@@ -70,11 +75,11 @@ export interface ScoreBreakdown {
 
 export interface Recommendation {
   course: Course;
-  score: number;               // 0-100
+  score: number; // 0-100
   breakdown: ScoreBreakdown;
-  reasons: string[];           // human-readable explanation lines
-  warnings: string[];          // e.g. "Over your budget", "Missing prerequisite: kotlin"
-  fillsSkills: string[];       // gap skills this course covers
+  reasons: string[]; // human-readable explanation lines
+  warnings: string[]; // e.g. "Over your budget", "Missing prerequisite: kotlin"
+  fillsSkills: string[]; // gap skills this course covers
 }
 
 export interface ProgressEntry {
@@ -138,6 +143,8 @@ export interface SkillGapAnalysis {
 export interface ResumeAnalysis {
   detectedSkills: string[];
   score: number;
+  roleMatchScore: number;
+  matchedSkills: string[];
   checklist: { item: string; passed: boolean; tip: string; points: number }[];
   gapsVersusRole: string[];
   suggestions: string[];
