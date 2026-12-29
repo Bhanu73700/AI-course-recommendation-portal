@@ -165,3 +165,11 @@ export interface ChatMessage {
   suggestedCourses?: Course[];
   quickReplies?: string[];
 }
+
+export interface AIRecommendationInsight {
+  courseId: string;
+  matchExplanation: string;
+  personalizedAdvantage: string;
+  skillGaps: string[];
+  nextStep: string;
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Recommendation } from "@/types";
+import type { AIRecommendationInsight, Recommendation } from "@/types";
 import { ScoreRing } from "@/components/courses/ScoreRing";
 import { ScoreBreakdownBar } from "./ScoreBreakdownBar";
 import { useAppStore } from "@/store/useAppStore";
@@ -15,15 +15,17 @@ import {
   Star,
   Clock,
   ArrowUpRight,
+  Sparkles,
 } from "lucide-react";
 
 interface RecommendationCardProps {
   recommendation: Recommendation;
   rank: number;
   featured?: boolean;
+  aiInsight?: AIRecommendationInsight;
 }
 
-export function RecommendationCard({ recommendation, rank, featured = false }: RecommendationCardProps) {
+export function RecommendationCard({ recommendation, rank, featured = false, aiInsight }: RecommendationCardProps) {
   const { course, score, breakdown, reasons, warnings, fillsSkills } = recommendation;
   const { wishlist, toggleWishlist, hasHydrated } = useAppStore();
 
@@ -104,6 +106,45 @@ export function RecommendationCard({ recommendation, rank, featured = false }: R
           </div>
         ))}
       </div>
+
+      {aiInsight && (
+        <section className="mb-4 space-y-3 rounded-xl border border-accent/20 bg-accent-soft/30 p-4">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-3.5 w-3.5 text-accent" />
+            <p className="eyebrow text-accent">CourseAI Insights</p>
+          </div>
+
+          <div className="space-y-1">
+            <p className="text-[11px] font-semibold text-foreground">Why this course suits you</p>
+            <p className="text-xs leading-5 text-foreground/80">{aiInsight.matchExplanation}</p>
+          </div>
+
+          <div className="space-y-1">
+            <p className="text-[11px] font-semibold text-foreground">Your personal advantage</p>
+            <p className="text-xs leading-5 text-foreground/80">{aiInsight.personalizedAdvantage}</p>
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold text-foreground">Skills to improve</p>
+            {aiInsight.skillGaps.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {aiInsight.skillGaps.map((skill) => (
+                  <Badge key={skill} variant="accent" className="text-[10px]">
+                    {skill}
+                  </Badge>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-muted">No specific skill gaps identified.</p>
+            )}
+          </div>
+
+          <div className="space-y-1">
+            <p className="text-[11px] font-semibold text-foreground">Recommended next step</p>
+            <p className="text-xs leading-5 text-foreground/80">{aiInsight.nextStep}</p>
+          </div>
+        </section>
+      )}
 
       <details className="border-t border-border/60 py-3">
         <summary className="text-sm font-semibold text-accent">

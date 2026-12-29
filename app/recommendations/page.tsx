@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/sheet";
 import {
   Sparkles,
+  LoaderCircle,
   SlidersHorizontal,
   Compass,
   Zap,
@@ -27,12 +28,49 @@ import {
   CheckCircle2,
   ArrowRight,
 } from "lucide-react";
-import { Assessment, Level } from "@/types";
+import type {
+  AIRecommendationInsight,
+  Assessment,
+  Level,
+  Recommendation,
+} from "@/types";
+
+type AIInsightState = {
+  key: string;
+  status: "loading" | "success" | "empty" | "error";
+  insights: AIRecommendationInsight[];
+};
+
+function isAIRecommendationInsight(
+  value: unknown
+): value is AIRecommendationInsight {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return false;
+  }
+
+  const insight = value as Record<string, unknown>;
+  const isNonEmptyText = (text: unknown) =>
+    typeof text === "string" && text.trim().length > 0 && text.length <= 1500;
+
+  return (
+    typeof insight.courseId === "string" &&
+    isNonEmptyText(insight.matchExplanation) &&
+    isNonEmptyText(insight.personalizedAdvantage) &&
+    Array.isArray(insight.skillGaps) &&
+    insight.skillGaps.length <= 3 &&
+    insight.skillGaps.every(
+      (skill) => typeof skill === "string" && skill.trim().length > 0 && skill.length <= 120
+    ) &&
+    isNonEmptyText(insight.nextStep)
+  );
+}
 
 export default function RecommendationsPage() {
   const { assessment, track, setAssessment } = useAppStore();
   const [activeTab, setActiveTab] = React.useState<"all" | "fastest" | "free" | "projects">("all");
   const [isAdjustOpen, setIsAdjustOpen] = React.useState(false);
+  const [aiInsightState, setAIInsightState] = React.useState<AIInsightState | null>(null);
+  const aiRequestController = React.useRef<AbortController | null>(null);
 
   // Fallback assessment if user navigated here directly without taking onboarding
   const effectiveAssessment: Assessment = React.useMemo(() => {
@@ -83,6 +121,103 @@ export default function RecommendationsPage() {
   const recommendations = React.useMemo(() => {
     return recommend(effectiveAssessment, COURSES, activeRole);
   }, [effectiveAssessment, activeRole]);
+
+  const aiInsightKey = JSON.stringify([effectiveAssessment, activeRole.id]);
+
+  React.useEffect(() => {
+    return () => {
+      aiRequestController.current?.abort();
+      aiRequestController.current = null;
+    };
+  }, [aiInsightKey]);
+
+  const visibleAIInsightState =
+    aiInsightState?.key === aiInsightKey ? aiInsightState : null;
+  const aiInsightsByCourseId = React.useMemo(
+    () => new Map((visibleAIInsightState?.insights ?? []).map((insight) => [insight.courseId, insight])),
+    [visibleAIInsightState?.insights]
+  );
+
+  const handleGenerateAIInsights = async () => {
+    if (
+      aiRequestController.current ||
+      recommendations.length === 0 ||
+      (visibleAIInsightState?.status === "success")
+    ) {
+      return;
+    }
+
+    const topRecommendations: Recommendation[] = recommendations.slice(0, 5);
+    const controller = new AbortController();
+    aiRequestController.current = controller;
+    setAIInsightState({
+      key: aiInsightKey,
+      status: "loading",
+      insights: [],
+    });
+
+    try {
+      const response = await fetch("/api/recommendations/ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          assessment: effectiveAssessment,
+          role: activeRole,
+          recommendations: topRecommendations,
+        }),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        throw new Error("AI recommendation request failed.");
+      }
+
+      const result: unknown = await response.json();
+      if (
+        typeof result !== "object" ||
+        result === null ||
+        !("success" in result) ||
+        result.success !== true ||
+        !("insights" in result) ||
+        !Array.isArray(result.insights) ||
+        !result.insights.every(isAIRecommendationInsight)
+      ) {
+        throw new Error("Invalid AI recommendation response.");
+      }
+
+      if (controller.signal.aborted) return;
+
+      const allowedCourseIds = new Set(topRecommendations.map(({ course }) => course.id));
+      const seenCourseIds = new Set<string>();
+      const insights = result.insights.filter((insight) => {
+        if (!allowedCourseIds.has(insight.courseId) || seenCourseIds.has(insight.courseId)) {
+          return false;
+        }
+        seenCourseIds.add(insight.courseId);
+        return true;
+      });
+
+      setAIInsightState({
+        key: aiInsightKey,
+        status: insights.length > 0 ? "success" : "empty",
+        insights,
+      });
+    } catch {
+      if (
+        !controller.signal.aborted
+      ) {
+        setAIInsightState({
+          key: aiInsightKey,
+          status: "error",
+          insights: [],
+        });
+      }
+    } finally {
+      if (aiRequestController.current === controller) {
+        aiRequestController.current = null;
+      }
+    }
+  };
 
   // Tab views
   const filteredRecs = React.useMemo(() => {
@@ -269,12 +404,58 @@ export default function RecommendationsPage() {
         </div>
       </section>
 
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <p className="eyebrow">Your course shortlist</p>
           <p className="mt-1 text-xs text-muted">{filteredRecs.length} courses, sorted by your selected focus.</p>
         </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="h-9 gap-2 self-start rounded-full px-4 text-xs sm:self-center"
+          onClick={() => void handleGenerateAIInsights()}
+          disabled={
+            recommendations.length === 0 ||
+            visibleAIInsightState?.status === "loading" ||
+            visibleAIInsightState?.status === "success"
+          }
+        >
+          {visibleAIInsightState?.status === "loading" ? (
+            <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            <Sparkles className="h-3.5 w-3.5" />
+          )}
+          {visibleAIInsightState?.status === "success"
+            ? "Insights ready"
+            : visibleAIInsightState?.status === "error" ||
+                visibleAIInsightState?.status === "empty"
+              ? "Retry AI Insights"
+              : visibleAIInsightState?.status === "loading"
+                ? "Analyzing..."
+                : "Generate AI Insights"}
+        </Button>
       </div>
+
+      {visibleAIInsightState && (
+        <p
+          aria-live="polite"
+          className={`-mt-6 text-xs ${
+            visibleAIInsightState.status === "error"
+              ? "text-danger"
+              : "text-muted"
+          }`}
+        >
+          {visibleAIInsightState.status === "loading" &&
+            "Analyzing your learning profile..."}
+          {visibleAIInsightState.status === "success" &&
+            `AI insights are ready for ${visibleAIInsightState.insights.length} course${visibleAIInsightState.insights.length === 1 ? "" : "s"}.`}
+          {visibleAIInsightState.status === "empty" &&
+            "No course insights were returned. Please try again."}
+          {visibleAIInsightState.status === "error" &&
+            "AI insights couldn’t be generated right now. Check your connection and retry."}
+        </p>
+      )}
 
       {/* Ranked List */}
       {filteredRecs.length > 0 ? (
@@ -285,6 +466,7 @@ export default function RecommendationsPage() {
               recommendation={rec}
               rank={index + 1}
               featured={index === 0 && activeTab === "all"}
+              aiInsight={aiInsightsByCourseId.get(rec.course.id)}
             />
           ))}
         </div>
