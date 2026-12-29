@@ -81,7 +81,7 @@ export default function AboutPage() {
       </div>
 
       {/* Future Roadmap / Real LLM Integration */}
-      <div className="rounded-card border border-border bg-background p-5 space-y-2 text-xs">
+      <div className="rounded-card border border-border bg-surface p-5 space-y-2 text-xs">
         <h3 className="font-semibold text-foreground flex items-center gap-1.5">
           <Sparkles className="h-4 w-4 text-accent" />
           <span>Future Enhancements & Production Roadmap</span>

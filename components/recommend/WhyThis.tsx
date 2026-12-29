@@ -25,7 +25,7 @@ export function WhyThis() {
       </button>
 
       {isOpen && (
-        <div className="p-4 pt-1 border-t border-border/60 text-xs space-y-3 bg-background">
+        <div className="p-4 pt-1 border-t border-border/60 text-xs space-y-3 bg-surface">
           <p className="text-muted leading-relaxed">
             CourseAI uses a deterministic scoring formula (0 to 100 points) evaluating 7 distinct dimensions. There are no black-box generative hallucinations:
           </p>

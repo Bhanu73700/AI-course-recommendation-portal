@@ -12,7 +12,7 @@ import { ScoreBreakdownBar } from "@/components/recommend/ScoreBreakdownBar";
 import { CourseCard } from "@/components/courses/CourseCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { formatHours, formatUSD } from "@/lib/utils";
+import { formatHours, formatNumber, formatUSD } from "@/lib/utils";
 import {
   Star,
   Clock,
@@ -79,7 +79,7 @@ export default function CourseDetailPage() {
   };
 
   return (
-    <div className="space-y-8 max-w-4xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-10 pb-8">
       {/* Breadcrumb */}
       <div>
         <Link
@@ -92,7 +92,9 @@ export default function CourseDetailPage() {
       </div>
 
       {/* Hero Header */}
-      <div className="rounded-card border border-border bg-background p-6 space-y-4">
+      <div className="relative isolate space-y-5 overflow-hidden rounded-[1.65rem] border border-border/80 bg-surface p-6 sm:p-9">
+        <div className="pointer-events-none absolute -right-10 -top-20 h-72 w-72 rounded-full border border-accent/10" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-1 -top-10 h-48 w-48 rounded-full border border-accent/10" aria-hidden="true" />
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-2 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -107,11 +109,11 @@ export default function CourseDetailPage() {
               <span className="text-xs text-muted font-mono">{course.subGroup}</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-snug">
+            <h1 className="display-title relative max-w-3xl text-3xl leading-tight sm:text-5xl">
               {course.title}
             </h1>
 
-            <p className="text-sm text-muted leading-relaxed">
+            <p className="relative max-w-3xl text-sm leading-7 text-muted">
               {course.description}
             </p>
           </div>
@@ -128,11 +130,11 @@ export default function CourseDetailPage() {
         </div>
 
         {/* Course Specs Bar */}
-        <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-border/70 text-xs text-muted">
-          <div className="flex items-center gap-1.5 text-amber-500 font-semibold">
+        <div className="relative flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/70 pt-5 text-xs text-muted">
+          <div className="flex items-center gap-1.5 text-accent font-semibold">
             <Star className="h-4 w-4 fill-current" />
             <span>{course.rating.toFixed(2)}</span>
-            <span className="text-muted font-normal">({course.ratingCount.toLocaleString()} ratings)</span>
+            <span className="text-muted font-normal">({formatNumber(course.ratingCount)} ratings)</span>
           </div>
           <div className="flex items-center gap-1 font-mono">
             <Clock className="h-3.5 w-3.5" />
@@ -158,7 +160,7 @@ export default function CourseDetailPage() {
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/70">
+        <div className="relative flex flex-wrap items-center gap-3 border-t border-border/70 pt-5">
           <a
             href={course.url}
             target="_blank"
@@ -207,35 +209,33 @@ export default function CourseDetailPage() {
 
       {/* Match Score Breakdown Bar (if recommendation available) */}
       {recommendation && (
-        <div className="rounded-card border border-border bg-background p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold text-sm text-foreground">
-              Deterministic Scoring Analysis ({recommendation.score}/100)
-            </h3>
-            <span className="text-[11px] text-muted">Computed from your assessment profile</span>
+        <details className="rounded-card border border-border bg-surface p-5">
+          <summary className="font-semibold text-sm text-accent">
+            How this course matches your profile ({recommendation.score}/100)
+          </summary>
+          <div className="mt-4 space-y-3">
+            <p className="text-xs text-muted">Computed from your assessment profile</p>
+            <ScoreBreakdownBar breakdown={recommendation.breakdown} score={recommendation.score} />
+            <div className="space-y-2 border-t border-border pt-3">
+              {recommendation.reasons.map((r, i) => (
+                <div key={i} className="flex items-start gap-2 text-xs text-foreground/90">
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
+                  <span>{r}</span>
+                </div>
+              ))}
+              {recommendation.warnings.map((w, i) => (
+                <div key={i} className="flex items-start gap-2 rounded-md border border-warning/20 bg-warning/5 p-2 text-xs text-warning">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning" />
+                  <span>{w}</span>
+                </div>
+              ))}
+            </div>
           </div>
-
-          <ScoreBreakdownBar breakdown={recommendation.breakdown} score={recommendation.score} />
-
-          <div className="pt-2 space-y-1">
-            {recommendation.reasons.map((r, i) => (
-              <div key={i} className="flex items-start gap-2 text-xs text-foreground/90">
-                <CheckCircle2 className="h-3.5 w-3.5 text-success flex-shrink-0 mt-0.5" />
-                <span>{r}</span>
-              </div>
-            ))}
-            {recommendation.warnings.map((w, i) => (
-              <div key={i} className="flex items-start gap-2 text-xs text-warning bg-warning/5 border border-warning/20 p-2 rounded-md">
-                <AlertTriangle className="h-3.5 w-3.5 text-warning flex-shrink-0 mt-0.5" />
-                <span>{w}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        </details>
       )}
 
       {/* Learning Outcomes */}
-      <div className="rounded-card border border-border bg-background p-5 space-y-3">
+      <div className="rounded-card border border-border bg-surface p-5 space-y-3">
         <h3 className="font-semibold text-sm text-foreground">What you will learn</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-foreground">
           {course.outcomes.map((outcome, idx) => (
@@ -248,38 +248,41 @@ export default function CourseDetailPage() {
       </div>
 
       {/* Skills Taught (Highlight missing from user profile) */}
-      <div className="rounded-card border border-border bg-background p-5 space-y-3">
-        <h3 className="font-semibold text-sm text-foreground">Skills Covered</h3>
-        <p className="text-xs text-muted">
-          Skills marked with a star are required for your target career role:
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {course.skills.map((skill) => {
-            const isKnown = knownSkills.includes(skill.toLowerCase());
-            return (
-              <span
-                key={skill}
-                className={`px-3 py-1 rounded-full border text-xs font-mono flex items-center gap-1.5 ${
-                  isKnown
-                    ? "bg-surface border-border text-muted"
-                    : "bg-accent-soft border-accent/30 text-accent font-medium"
-                }`}
-              >
-                <span>{skill}</span>
-                {isKnown ? (
-                  <span className="text-[10px] text-muted font-sans">(already known)</span>
-                ) : (
-                  <span className="text-[10px] font-sans font-semibold">★ Target Skill</span>
-                )}
-              </span>
-            );
-          })}
+      <details className="rounded-card border border-border bg-surface p-5">
+        <summary className="font-semibold text-sm text-accent">Skills covered ({course.skills.length})</summary>
+        <div className="mt-3 space-y-3">
+          <p className="text-xs text-muted">
+            Skills marked with a star are required for your target career role.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {course.skills.map((skill) => {
+              const isKnown = knownSkills.includes(skill.toLowerCase());
+              return (
+                <span
+                  key={skill}
+                  className={`flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs ${
+                    isKnown
+                      ? "border-border bg-surface text-muted"
+                      : "border-accent/30 bg-accent-soft font-medium text-accent"
+                  }`}
+                >
+                  <span>{skill}</span>
+                  {isKnown ? (
+                    <span className="font-sans text-[10px] text-muted">(already known)</span>
+                  ) : (
+                    <span className="font-sans text-[10px] font-semibold">★ Target Skill</span>
+                  )}
+                </span>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      </details>
 
       {/* Prerequisites */}
-      <div className="rounded-card border border-border bg-background p-5 space-y-3">
-        <h3 className="font-semibold text-sm text-foreground">Prerequisites</h3>
+      <details className="rounded-card border border-border bg-surface p-5">
+        <summary className="font-semibold text-sm text-accent">Prerequisites</summary>
+        <div className="mt-3">
         {course.prerequisites.length > 0 ? (
           <div className="space-y-2">
             {course.prerequisites.map((prereq) => {
@@ -308,7 +311,8 @@ export default function CourseDetailPage() {
         ) : (
           <p className="text-xs text-muted">No prerequisites required! Suitable for complete beginners.</p>
         )}
-      </div>
+        </div>
+      </details>
 
       {/* Related Courses */}
       {relatedCourses.length > 0 && (

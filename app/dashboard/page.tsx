@@ -7,233 +7,269 @@ import { ROLES, getRoleById } from "@/data/roles";
 import { useAppStore } from "@/store/useAppStore";
 import { recommend } from "@/lib/recommend";
 import { analyzeSkillGap } from "@/lib/skillGap";
-import { StatCard } from "@/components/dashboard/StatCard";
-import { ActivityHeatmap } from "@/components/dashboard/ActivityHeatmap";
 import { CourseCard } from "@/components/courses/CourseCard";
 import { ScoreRing } from "@/components/courses/ScoreRing";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Bookmark,
+  CheckCircle2,
+  Clock3,
   Compass,
   Sparkles,
-  Flame,
-  Clock,
-  BookOpen,
-  CheckCircle2,
-  ArrowRight,
-  TrendingUp,
   Target,
 } from "lucide-react";
 
 export default function DashboardPage() {
-  const {
-    track,
-    assessment,
-    knownSkills,
-    progress,
-    wishlist,
-    hasHydrated,
-  } = useAppStore();
-
+  const { track, assessment, knownSkills, progress, wishlist, hasHydrated } = useAppStore();
   const progressEntries = Object.values(progress);
-  const inProgressCourses = progressEntries.filter((p) => p.status === "in-progress");
-  const completedCourses = progressEntries.filter((p) => p.status === "completed");
-  const totalHoursLogged = progressEntries.reduce((acc, p) => acc + (p.hoursLogged || 0), 0);
+  const inProgressCourses = progressEntries.filter((entry) => entry.status === "in-progress");
+  const completedCourses = progressEntries.filter((entry) => entry.status === "completed");
+  const totalHoursLogged = progressEntries.reduce((total, entry) => total + (entry.hoursLogged || 0), 0);
 
   const activeRole = React.useMemo(() => {
     const roleId = assessment?.careerGoal || (track === "android" ? "android-developer-junior" : "frontend-developer");
     return getRoleById(roleId) || ROLES[0];
   }, [assessment, track]);
 
-  const skillAnalysis = React.useMemo(() => {
-    return analyzeSkillGap(knownSkills, activeRole, COURSES);
-  }, [knownSkills, activeRole]);
-
-  // Top 3 Recommendations
-  const topRecommendations = React.useMemo(() => {
-    if (!assessment) return [];
-    return recommend(assessment, COURSES, activeRole).slice(0, 3);
-  }, [assessment, activeRole]);
+  const skillAnalysis = React.useMemo(
+    () => analyzeSkillGap(knownSkills, activeRole, COURSES),
+    [knownSkills, activeRole]
+  );
+  const topRecommendations = React.useMemo(
+    () => assessment ? recommend(assessment, COURSES, activeRole).slice(0, 3) : [],
+    [assessment, activeRole]
+  );
+  const nextSkill = skillAnalysis.missing[0];
 
   if (!hasHydrated) {
     return (
       <div className="space-y-6">
-        <div className="h-8 w-48 rounded bg-surface animate-pulse" />
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 rounded-card border border-border bg-surface animate-pulse" />
-          ))}
-        </div>
+        <div className="h-4 w-36 animate-pulse rounded bg-surface" />
+        <div className="h-56 animate-pulse rounded-[1.75rem] bg-surface" />
+        <div className="h-32 animate-pulse rounded-[1.25rem] bg-surface" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-4">
+    <div className="space-y-12 pb-8">
+      <header className="flex flex-col justify-between gap-5 border-b border-border pb-6 sm:flex-row sm:items-end">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tightest text-foreground">
-              Learning Dashboard
-            </h1>
-            <Badge variant="outline" className="text-xs uppercase font-mono">
-              {track} track
-            </Badge>
-          </div>
-          <p className="text-xs text-muted">
-            Track role readiness, study streaks, and high-impact next steps.
+          <p className="eyebrow">Your learning dispatch</p>
+          <h1 className="display-title mt-2 text-4xl leading-tight sm:text-5xl">A good day to move forward.</h1>
+          <p className="mt-2 text-sm text-muted">
+            {assessment
+              ? <>A clear view of your next step toward <span className="font-semibold text-foreground">{activeRole.title}</span>.</>
+              : "Start with a direction, then see the next steps that fit."}
           </p>
         </div>
-
         <Link href="/onboarding">
-          <Button variant="secondary" size="sm" className="text-xs gap-1.5 h-8 self-start sm:self-center">
-            <Compass className="h-3.5 w-3.5" />
-            <span>Update Assessment</span>
+          <Button variant="secondary" className="h-10 gap-2 rounded-full px-4">
+            <Compass className="h-4 w-4" />
+            {assessment ? "Refresh my path" : "Set a career direction"}
           </Button>
         </Link>
-      </div>
+      </header>
 
-      {/* 4 Stat Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          title="Role Readiness"
-          value={`${skillAnalysis.readinessPercent}%`}
-          subtitle={`for ${activeRole.title}`}
-          icon={<Target className="h-4 w-4 text-accent" />}
-          trend="+5% this week"
-        />
-
-        <StatCard
-          title="Current Streak"
-          value="7 Days"
-          subtitle="Keep up the momentum!"
-          icon={<Flame className="h-4 w-4 text-amber-500" />}
-          trend="Active"
-        />
-
-        <StatCard
-          title="In Progress"
-          value={inProgressCourses.length}
-          subtitle={`${completedCourses.length} completed`}
-          icon={<BookOpen className="h-4 w-4 text-accent" />}
-        />
-
-        <StatCard
-          title="Study Time Logged"
-          value={`${totalHoursLogged} hrs`}
-          subtitle={`Goal: ${assessment?.hoursPerWeek || 10} hrs/wk`}
-          icon={<Clock className="h-4 w-4 text-accent" />}
-        />
-      </div>
-
-      {/* Next Step / Action Recommended Banner */}
-      <div className="rounded-card border border-border bg-gradient-to-r from-accent-soft/40 via-surface to-background p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Recommended Next Action</span>
-          </div>
-          <h3 className="font-semibold text-base text-foreground">
-            {skillAnalysis.missing.length > 0
-              ? `Close your top skill gap: ${skillAnalysis.missing[0].name}`
-              : "Review your portfolio & capstone projects for interviews"}
-          </h3>
-          <p className="text-xs text-muted leading-relaxed">
-            {skillAnalysis.missing.length > 0
-              ? `Mastering ${skillAnalysis.missing[0].name} gives you +${skillAnalysis.missing[0].weight} pts towards 100% role readiness.`
-              : "All required skills acquired! Polish your resume and test coverage."}
-          </p>
-        </div>
-
-        <Link href={skillAnalysis.missing.length > 0 ? "/skill-gap" : "/roadmap"}>
-          <Button size="sm" className="text-xs gap-1.5 h-9 flex-shrink-0">
-            <span>View Action Step</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Button>
-        </Link>
-      </div>
-
-      {/* Activity Heatmap & In-Progress Quick View */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ActivityHeatmap />
-
-        {/* Current Active Courses */}
-        <div className="rounded-card border border-border bg-background p-5 space-y-3 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-semibold text-sm text-foreground">Currently Learning</h3>
-              <Link href="/progress" className="text-xs text-accent hover:underline">
-                View all ({inProgressCourses.length})
-              </Link>
+      <section className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">
+        <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-accent px-6 py-7 text-background sm:px-9 sm:py-9">
+          <div className="relative z-10 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-background/80">
+              <Sparkles className="h-4 w-4" />
+              {assessment ? "Your next best move" : "Start with a direction"}
             </div>
-
-            {inProgressCourses.length > 0 ? (
-              <div className="space-y-2.5">
-                {inProgressCourses.slice(0, 2).map((p) => {
-                  const course = getCourseById(p.courseId);
-                  if (!course) return null;
-                  return (
-                    <div
-                      key={p.courseId}
-                      className="p-3 rounded-md border border-border bg-surface text-xs space-y-1.5"
-                    >
-                      <div className="flex justify-between font-medium">
-                        <span className="text-foreground truncate">{course.title}</span>
-                        <span className="font-mono text-accent">{p.percent}%</span>
-                      </div>
-                      <div className="h-1.5 w-full bg-border/50 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-accent transition-all duration-300"
-                          style={{ width: `${p.percent}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <p className="text-xs text-muted py-6 text-center">
-                No active courses right now. Pick one from your top recommendations below!
-              </p>
-            )}
-          </div>
-
-          <Link href="/courses">
-            <Button variant="outline" size="sm" className="w-full text-xs">
-              Explore Course Catalog
-            </Button>
-          </Link>
-        </div>
-      </div>
-
-      {/* Top Recommendations Section */}
-      {topRecommendations.length > 0 && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between border-b border-border/80 pb-2">
-            <div>
-              <h2 className="text-base font-semibold text-foreground">
-                Top Course Recommendations
-              </h2>
-              <p className="text-xs text-muted">
-                Hand-picked based on your latest assessment and missing skills.
-              </p>
-            </div>
-            <Link href="/recommendations" className="text-xs text-accent hover:underline">
-              View all ({COURSES.length})
+            <h2 className="display-title mt-4 max-w-xl text-3xl leading-tight text-background sm:text-4xl">
+              {assessment
+                ? nextSkill
+                  ? `Build confidence in ${nextSkill.name}.`
+                  : "Turn your skills into a portfolio story."
+                : "Let’s find a learning path that feels like yours."}
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-background/80">
+              {assessment
+                ? nextSkill
+                  ? `${nextSkill.name} is one of the most important skills for ${activeRole.title}. A focused course can help close this gap.`
+                  : `Your skills align well with ${activeRole.title}. Choose a project and show what you can do.`
+                : "A short assessment turns your goals, current skills, study time, and budget into useful course matches."}
+            </p>
+            <Link href={assessment ? (nextSkill ? "/skill-gap" : "/roadmap") : "/onboarding"}>
+              <Button className="mt-6 h-11 gap-2 rounded-full bg-background px-5 text-accent hover:bg-surface dark:bg-button dark:text-button-foreground dark:hover:bg-button-hover">
+                {assessment ? (nextSkill ? "Explore this skill gap" : "Open my career map") : "Build my learning path"}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
             </Link>
           </div>
+          <div className="pointer-events-none absolute -right-10 -top-20 h-80 w-80 rounded-full border border-white/10" aria-hidden="true" />
+          <div className="pointer-events-none absolute -right-1 -top-10 h-56 w-56 rounded-full border border-white/10" aria-hidden="true" />
+          <div className="pointer-events-none absolute bottom-0 right-[18%] h-32 w-32 rounded-full bg-background/10 blur-2xl" aria-hidden="true" />
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {topRecommendations.map((rec) => (
-              <CourseCard
-                key={rec.course.id}
-                course={rec.course}
-                matchScore={rec.score}
-              />
-            ))}
+        <div className="flex flex-col justify-between rounded-[1.75rem] border border-border bg-surface p-6 sm:p-7">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="eyebrow">Role readiness</p>
+              <h2 className="mt-2 text-xl leading-snug">{assessment ? activeRole.title : "Choose a destination"}</h2>
+              <p className="mt-1 text-xs text-muted">
+                {assessment ? "Your current skill coverage" : "Take the assessment to personalize this view"}
+              </p>
+            </div>
+            {assessment ? (
+              <ScoreRing score={skillAnalysis.readinessPercent} size="lg" />
+            ) : (
+              <span className="flex h-[68px] w-[68px] items-center justify-center rounded-full border border-dashed border-border text-[10px] font-semibold text-muted">
+                Not set
+              </span>
+            )}
+          </div>
+          <div className="mt-8">
+            {assessment ? (
+              <>
+                <div className="mb-2 flex items-center justify-between text-xs">
+                  <span className="text-muted">{skillAnalysis.have.length} skills covered</span>
+                  <span className="font-mono font-semibold text-foreground">{skillAnalysis.readinessPercent}%</span>
+                </div>
+                <div
+                  className="h-2 overflow-hidden rounded-full bg-background"
+                  role="progressbar"
+                  aria-label={`Readiness for ${activeRole.title}`}
+                  aria-valuenow={skillAnalysis.readinessPercent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${skillAnalysis.readinessPercent}%` }} />
+                </div>
+              </>
+            ) : (
+              <p className="text-xs leading-5 text-muted">
+                Your skill coverage will appear here after you choose a goal and complete the assessment.
+              </p>
+            )}
+            <Link href="/skill-gap" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline">
+              See your skill profile <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
+      </section>
+
+      <details className="border-y border-border py-3">
+        <summary className="text-sm font-medium text-foreground">
+          View learning summary
+          <span className="ml-2 text-xs font-normal text-muted">{inProgressCourses.length} courses in progress</span>
+        </summary>
+        <section aria-label="Learning overview" className="grid grid-cols-2 gap-y-5 pt-5 sm:grid-cols-4">
+          {[
+            { label: "Courses in progress", value: inProgressCourses.length, icon: BookOpen },
+            { label: "Courses completed", value: completedCourses.length, icon: CheckCircle2 },
+            { label: "Hours you have logged", value: `${totalHoursLogged} hrs`, icon: Clock3 },
+            { label: "Saved for later", value: wishlist.length, icon: Bookmark },
+          ].map((stat, index) => (
+            <div key={stat.label} className={`${index > 0 ? "sm:border-l sm:border-border sm:pl-6" : ""}`}>
+              <p className="flex items-center gap-2 text-[11px] text-muted">
+                <stat.icon className="h-3.5 w-3.5 text-accent" />
+                {stat.label}
+              </p>
+              <p className="mt-1 font-serif text-3xl font-semibold tracking-tight">{stat.value}</p>
+            </div>
+          ))}
+        </section>
+      </details>
+
+      <section className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <div className="mb-5 flex items-end justify-between gap-3">
+            <div>
+              <p className="eyebrow">Keep your momentum</p>
+              <h2 className="mt-2 text-2xl">Currently learning</h2>
+            </div>
+            <Link href="/progress" className="shrink-0 text-xs font-semibold text-accent hover:underline">
+              Learning log <ArrowUpRight className="ml-1 inline h-3.5 w-3.5" />
+            </Link>
+          </div>
+          {inProgressCourses.length > 0 ? (
+            <div className="divide-y divide-border border-y border-border">
+              {inProgressCourses.slice(0, 4).map((entry) => {
+                const course = getCourseById(entry.courseId);
+                if (!course) return null;
+                return (
+                  <div key={entry.courseId} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">{course.provider}</p>
+                      <Link href={`/courses/${course.id}`} className="mt-1 block font-serif text-lg leading-snug hover:text-accent">
+                        {course.title}
+                      </Link>
+                      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface">
+                        <div className="h-full rounded-full bg-accent" style={{ width: `${entry.percent}%` }} />
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 sm:w-24 sm:flex-col sm:items-end sm:gap-1">
+                      <span className="font-mono text-sm font-semibold">{entry.percent}%</span>
+                      <span className="text-[10px] text-muted">{entry.hoursLogged} hrs logged</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="border-y border-border py-8">
+              <p className="max-w-md text-sm leading-6 text-muted">
+                Your learning log is ready when you are. Choose a course to start tracking progress here.
+              </p>
+              <Link href="/courses" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
+                Find a course <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          )}
+        </div>
+
+        <div>
+          <div className="mb-5">
+            <p className="eyebrow">Make room for learning</p>
+            <h2 className="mt-2 text-2xl">A pace that fits your week</h2>
+          </div>
+          <div className="rounded-[1.5rem] border border-border bg-surface p-6 sm:p-7">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="text-sm text-muted">Your study commitment</p>
+                <p className="mt-1 font-serif text-4xl font-semibold">
+                  {assessment ? assessment.hoursPerWeek : "Not set"}
+                  {assessment && <span className="ml-2 text-base font-normal text-muted">hours / week</span>}
+                </p>
+              </div>
+              <Clock3 className="mb-1 h-6 w-6 text-accent" />
+            </div>
+            <p className="mt-4 max-w-sm text-xs leading-5 text-muted">
+              {assessment
+                ? "Your recommendations and roadmap use this weekly pace. Adjust it any time if life gets busy."
+                : "Set your weekly study time in the assessment so your recommendations fit your schedule."}
+            </p>
+            <Link href={assessment ? "/roadmap" : "/onboarding"} className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
+              {assessment ? "See your learning timeline" : "Set my study pace"} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {topRecommendations.length > 0 && (
+        <section>
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Chosen for your direction</p>
+              <h2 className="mt-2 text-2xl">A few good places to begin</h2>
+              <p className="mt-1 text-sm text-muted">Course matches for {activeRole.title}.</p>
+            </div>
+            <Link href="/recommendations" className="hidden shrink-0 text-xs font-semibold text-accent hover:underline sm:inline-flex sm:items-center sm:gap-1">
+              See all matches <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {topRecommendations.map((recommendation) => (
+              <CourseCard key={recommendation.course.id} course={recommendation.course} matchScore={recommendation.score} />
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

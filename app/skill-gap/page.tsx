@@ -53,14 +53,15 @@ export default function SkillGapPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12 pb-8">
       {/* Header & Target Role Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-4">
+      <div className="flex flex-col justify-between gap-5 border-b border-border pb-6 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tightest text-foreground">
-            Skill-Gap Analysis
+          <p className="eyebrow">Your skill profile</p>
+          <h1 className="display-title mt-3 text-4xl leading-tight sm:text-5xl">
+            See the shape of your next step.
           </h1>
-          <p className="text-xs text-muted mt-1">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
             Compare your current skill profile against real-world job role competencies.
           </p>
         </div>
@@ -84,15 +85,15 @@ export default function SkillGapPage() {
       </div>
 
       {/* Hero Readiness Score Card */}
-      <div className="rounded-card border border-border bg-background p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div className="flex flex-col items-start justify-between gap-7 rounded-[1.65rem] border border-accent/15 bg-surface p-6 sm:flex-row sm:items-center sm:p-8">
         <div className="space-y-2 max-w-xl">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft text-accent border border-accent/20 text-xs font-medium">
+          <div className="eyebrow inline-flex items-center gap-2">
             <Sparkles className="h-3 w-3" />
-            <span>Target Role: {activeRole.title}</span>
+            <span>Current destination · {activeRole.title}</span>
           </div>
 
-          <h2 className="text-xl font-bold text-foreground">
-            Role Readiness: {analysis.readinessPercent}%
+          <h2 className="display-title text-3xl leading-tight sm:text-4xl">
+            {analysis.readinessPercent}% of the way there.
           </h2>
 
           <p className="text-xs text-muted leading-relaxed">
@@ -103,17 +104,16 @@ export default function SkillGapPage() {
               : "Early stage. Prioritize foundational language syntax and core framework skills marked High Priority below."}
           </p>
 
-          <div className="flex items-center gap-2 text-[11px] text-muted font-mono pt-1">
+          <div className="flex flex-wrap items-center gap-2 pt-2 text-[11px] text-muted">
             <span>Covered Weight: {analysis.coveredWeight.toFixed(1)}</span>
             <span>·</span>
             <span>Total Required: {analysis.totalRequiredWeight} pts</span>
-            <span>·</span>
-            <span>Formula: (Covered ÷ Required) × 100</span>
           </div>
         </div>
 
-        <div className="flex flex-col items-center p-3 rounded-card border border-border bg-surface flex-shrink-0">
+        <div className="flex shrink-0 flex-col items-center rounded-[1.25rem] border border-border/70 bg-surface p-4">
           <ScoreRing score={analysis.readinessPercent} size="lg" showLabel={true} />
+          <span className="mt-2 text-[10px] text-muted">Role alignment</span>
         </div>
       </div>
 
@@ -124,10 +124,10 @@ export default function SkillGapPage() {
       <div className="space-y-6">
         {/* Missing Skills */}
         <div className="space-y-3">
-          <div className="flex items-center justify-between border-b border-border/60 pb-2">
+          <div className="flex items-center justify-between border-b border-border pb-3">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-danger" />
-              <h3 className="font-semibold text-sm text-foreground">
+              <h3 className="font-serif text-xl font-semibold text-foreground">
                 Missing Skills ({analysis.missing.length})
               </h3>
             </div>
@@ -151,36 +151,35 @@ export default function SkillGapPage() {
 
         {/* Partially Covered Skills */}
         {analysis.partially.length > 0 && (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between border-b border-border/60 pb-2">
-              <div className="flex items-center gap-2">
+          <details className="space-y-3">
+            <summary className="flex items-center justify-between gap-3 border-b border-border pb-3">
+              <span className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-warning" />
-                <h3 className="font-semibold text-sm text-foreground">
-                  Partially Covered / Related ({analysis.partially.length})
-                </h3>
-              </div>
-              <span className="text-xs text-muted font-mono">50% weight credit</span>
-            </div>
-
+                <span className="font-serif text-xl font-semibold text-foreground">
+                  Related skills ({analysis.partially.length})
+                </span>
+              </span>
+              <span className="text-xs font-mono text-muted">50% weight credit</span>
+            </summary>
             <div className="space-y-2.5">
               {analysis.partially.map((item) => (
                 <SkillRow key={item.skill} item={item} />
               ))}
             </div>
-          </div>
+          </details>
         )}
 
         {/* Have (Mastered Skills) */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between border-b border-border/60 pb-2">
-            <div className="flex items-center gap-2">
+        <details className="space-y-3">
+          <summary className="flex items-center justify-between gap-3 border-b border-border pb-3">
+            <span className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-success" />
-              <h3 className="font-semibold text-sm text-foreground">
+              <span className="font-serif text-xl font-semibold text-foreground">
                 Acquired Skills ({analysis.have.length})
-              </h3>
-            </div>
-            <span className="text-xs text-muted font-mono">100% credit applied</span>
-          </div>
+              </span>
+            </span>
+            <span className="text-xs font-mono text-muted">100% credit applied</span>
+          </summary>
 
           {analysis.have.length > 0 ? (
             <div className="space-y-2.5">
@@ -193,7 +192,7 @@ export default function SkillGapPage() {
               None yet. Tick the checkmark next to any skill above once you master it!
             </p>
           )}
-        </div>
+        </details>
       </div>
     </div>
   );

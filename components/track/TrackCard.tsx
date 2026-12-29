@@ -35,35 +35,35 @@ export function TrackCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col justify-between p-5 rounded-card border transition-all duration-200 text-left bg-background hover:-translate-y-0.5 hover:shadow-md",
+        "group relative flex min-h-64 flex-col justify-between rounded-[1.4rem] border p-6 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-7",
         isPrimary
-          ? "border-accent ring-1 ring-accent bg-accent-soft/30"
+          ? "border-accent bg-accent-soft/60 ring-1 ring-accent/20"
           : isSecondary
           ? "border-accent/40 bg-surface"
-          : "border-border hover:border-foreground/40 bg-background"
+          : "border-border/80 bg-surface hover:border-accent/40"
       )}
     >
       <button
         type="button"
         onClick={() => onSelectPrimary(track.id)}
         aria-pressed={isPrimary}
-        className="w-full text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="w-full rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
-        <span className="flex items-center justify-between mb-3">
+        <span className="mb-6 flex items-center justify-between">
           <span
             className={cn(
-              "h-12 w-12 rounded-xl flex items-center justify-center transition-colors",
+              "flex h-14 w-14 items-center justify-center rounded-full transition-colors",
               isPrimary
-                ? "bg-accent text-white"
-                : "bg-accent-soft text-accent group-hover:bg-accent group-hover:text-white"
+                ? "bg-accent text-background"
+                : "bg-accent-soft text-accent group-hover:bg-accent group-hover:text-background"
             )}
           >
-            <IconComponent className="h-5 w-5" />
+            <IconComponent className="h-6 w-6" />
           </span>
 
           <span className="flex items-center gap-1.5">
             {isPrimary ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent text-white text-[10px] font-semibold tracking-wide">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent text-background text-[10px] font-semibold tracking-wide">
                 <Check className="h-3 w-3" />
                 Primary
               </span>
@@ -75,26 +75,26 @@ export function TrackCard({
           </span>
         </span>
 
-        <span className="block font-semibold text-base text-foreground mb-1 group-hover:text-accent transition-colors">
+        <span className="mb-2 block font-serif text-2xl font-semibold leading-tight text-foreground transition-colors group-hover:text-accent">
           {track.name}
         </span>
-        <span className="block text-sm text-muted leading-relaxed">
+        <span className="block text-sm leading-6 text-muted">
           {track.description}
         </span>
       </button>
 
-      <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-[11px]">
-        <span className="text-muted">{courseCount} courses</span>
+      <div className="mt-7 flex items-center justify-between gap-2 border-t border-border/60 pt-4 text-[11px]">
+        <span className="font-medium text-muted">{courseCount} courses to explore</span>
         <button
           type="button"
           onClick={() => onToggleSecondary(track.id)}
           aria-pressed={isSecondary}
           disabled={isPrimary}
           className={cn(
-            "text-xs px-2 py-1 rounded transition-colors disabled:opacity-40 disabled:cursor-not-allowed",
+            "rounded-full px-3 py-2 text-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40",
             isSecondary
-              ? "text-danger hover:underline"
-              : "text-muted hover:text-foreground"
+              ? "bg-danger/10 text-danger hover:bg-danger/15"
+              : "bg-surface text-muted hover:bg-accent-soft hover:text-accent"
           )}
         >
           {isSecondary ? "Remove secondary" : "+ Also interested"}

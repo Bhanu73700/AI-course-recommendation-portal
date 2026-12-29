@@ -1,5 +1,4 @@
 import * as React from "react";
-import { Check } from "lucide-react";
 
 interface StepperProps {
   currentStep: number;
@@ -10,25 +9,18 @@ interface StepperProps {
 
 export function Stepper({ currentStep, totalSteps, steps, onStepClick }: StepperProps) {
   return (
-    <div className="w-full">
-      {/* Mobile step text */}
-      <div className="flex sm:hidden items-center justify-between text-xs text-muted mb-2">
-        <span>Step {currentStep + 1} of {totalSteps}</span>
-        <span className="font-semibold text-foreground">{steps[currentStep]}</span>
+    <div className="w-full space-y-3">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <p className="eyebrow">Your path, in the making</p>
+          <p className="mt-1 font-serif text-lg font-semibold text-foreground">{steps[currentStep]}</p>
+        </div>
+        <span className="shrink-0 font-mono text-xs text-muted">
+          {String(currentStep + 1).padStart(2, "0")} <span className="text-border">/</span> {String(totalSteps).padStart(2, "0")}
+        </span>
       </div>
 
-      {/* Progress bar line for mobile */}
-      <div className="h-1 w-full bg-border rounded-full overflow-hidden sm:hidden mb-4">
-        <div
-          className="h-full bg-accent transition-all duration-300"
-          style={{ width: `${((currentStep + 1) / totalSteps) * 100}%` }}
-        />
-      </div>
-
-      {/* Desktop Stepper */}
-      <div className="hidden sm:flex items-center justify-between relative">
-        <div className="absolute top-3.5 left-0 right-0 h-[1px] bg-border -z-0" />
-
+      <nav aria-label="Assessment steps" className="flex items-center gap-1">
         {steps.map((label, index) => {
           const isDone = index < currentStep;
           const isCurrent = index === currentStep;
@@ -39,34 +31,18 @@ export function Stepper({ currentStep, totalSteps, steps, onStepClick }: Stepper
               type="button"
               disabled={!onStepClick || index > currentStep}
               onClick={() => onStepClick && index <= currentStep && onStepClick(index)}
-              className="flex flex-col items-center group relative z-10 focus:outline-none disabled:cursor-default"
+              aria-label={`${label}${isDone ? ", completed" : isCurrent ? ", current step" : ", not yet available"}`}
+              aria-current={isCurrent ? "step" : undefined}
+              className="group min-h-8 flex-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-default"
             >
-              <div
-                className={`h-7 w-7 rounded-full flex items-center justify-center font-mono text-xs font-semibold transition-colors ${
-                  isDone
-                    ? "bg-accent text-white"
-                    : isCurrent
-                    ? "border-2 border-accent bg-background text-accent"
-                    : "border border-border bg-background text-muted"
-                }`}
-              >
-                {isDone ? <Check className="h-3.5 w-3.5" /> : index + 1}
-              </div>
-              <span
-                className={`text-[11px] mt-1.5 transition-colors text-center max-w-[80px] truncate ${
-                  isCurrent
-                    ? "font-semibold text-foreground"
-                    : isDone
-                    ? "text-foreground/80"
-                    : "text-muted"
-                }`}
-              >
-                {label}
-              </span>
+              <span className="sr-only">{label}</span>
+              <span className={`block h-1.5 rounded-full transition-colors ${
+                isDone || isCurrent ? "bg-accent" : "bg-border"
+              }`} />
             </button>
           );
         })}
-      </div>
+      </nav>
     </div>
   );
 }

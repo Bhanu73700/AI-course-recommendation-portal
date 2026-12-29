@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Introduction to HTML, CSS, & JavaScript",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/learn/introduction-html-css-javascript/",
+    "status": "pricing-pending",
+    "notes": "Course page and syllabus verified. Confirm full-course access and total price before import."
+  },
+  {
+    "title": "Hello, Python!",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/learn/google-hello-python",
+    "status": "pricing-pending",
+    "notes": "Course page verified. Enroll for free may mean preview or trial; do not mark as a free full course."
+  },
+  {
+    "title": "Learn to code with AI",
+    "provider": "Coursera",
+    "url": "https://www.coursera.org/learn/learn-to-code-with-ai",
+    "status": "pricing-pending",
+    "notes": "Course page verified. Confirm full-course pricing and access before import."
+  }
+]

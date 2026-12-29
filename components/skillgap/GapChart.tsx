@@ -43,7 +43,7 @@ export function GapChart({ analysis }: GapChartProps) {
   ].slice(0, 8); // Top 8 skills
 
   return (
-    <div className="rounded-card border border-border bg-background p-5 space-y-4">
+    <div className="rounded-card border border-border bg-surface p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div>
           <h4 className="font-semibold text-sm text-foreground">Competency Distribution</h4>

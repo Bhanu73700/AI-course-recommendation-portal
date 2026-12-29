@@ -38,7 +38,7 @@ export function SearchBar({
         value={localVal}
         onChange={(e) => setLocalVal(e.target.value)}
         placeholder={placeholder}
-        className="pl-9 pr-8 h-10 text-xs sm:text-sm bg-background border-border shadow-none"
+        className="pl-9 pr-8 h-10 text-xs sm:text-sm bg-surface border-border shadow-none"
       />
       {localVal && (
         <button

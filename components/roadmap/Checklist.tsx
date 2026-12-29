@@ -70,7 +70,7 @@ export function Checklist() {
             <div
               key={item.id}
               onClick={() => toggleItem(item.id)}
-              className="flex items-start gap-3 p-2.5 rounded-md border border-border bg-background cursor-pointer hover:border-foreground/30 transition-colors select-none"
+              className="flex items-start gap-3 p-2.5 rounded-md border border-border bg-surface cursor-pointer hover:border-foreground/30 transition-colors select-none"
             >
               {isDone ? (
                 <CheckCircle2 className="h-4 w-4 text-success flex-shrink-0 mt-0.5" />

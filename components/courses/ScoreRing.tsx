@@ -20,9 +20,7 @@ export function ScoreRing({ score, size = "md", showLabel = false }: ScoreRingPr
   const circumference = 2 * Math.PI * dimensions.radius;
   const strokeDashoffset = circumference - (normalized / 100) * circumference;
 
-  let colorClass = "text-accent stroke-accent";
-  if (normalized >= 85) colorClass = "text-success stroke-success";
-  else if (normalized < 60) colorClass = "text-warning stroke-warning";
+  const colorClass = "text-accent stroke-accent match-score-progress";
 
   return (
     <div className="flex flex-col items-center justify-center">
@@ -54,7 +52,7 @@ export function ScoreRing({ score, size = "md", showLabel = false }: ScoreRingPr
             fill="transparent"
           />
         </svg>
-        <span className={cn("absolute font-mono tracking-tight", dimensions.text)}>
+        <span className={cn("absolute font-mono tracking-tight match-score-value", dimensions.text)}>
           {normalized}
         </span>
       </div>

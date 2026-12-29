@@ -23,7 +23,7 @@ export function SkillRow({ item }: SkillRowProps) {
   }[item.priority] as "danger" | "warning" | "outline";
 
   return (
-    <div className="p-4 rounded-card border border-border bg-background hover:border-foreground/30 transition-colors space-y-3 text-left">
+    <div className="p-4 rounded-card border border-border bg-surface hover:border-foreground/30 transition-colors space-y-3 text-left">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <button
@@ -36,7 +36,7 @@ export function SkillRow({ item }: SkillRowProps) {
             }}
             className={`h-5 w-5 rounded border flex items-center justify-center transition-colors ${
               isKnown
-                ? "bg-success border-success text-white"
+                ? "bg-success border-success text-background"
                 : "border-border hover:border-accent text-transparent"
             }`}
             title={isKnown ? "Mark as unlearned" : "Mark as learned"}

@@ -218,7 +218,7 @@ export default function ProgressPage() {
               return (
                 <div
                   key={entry.courseId}
-                  className="p-5 rounded-card border border-border bg-background space-y-4 text-xs"
+                  className="p-5 rounded-card border border-border bg-surface space-y-4 text-xs"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border/60">
                     <div>

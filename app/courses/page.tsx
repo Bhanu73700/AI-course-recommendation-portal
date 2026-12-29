@@ -151,38 +151,40 @@ function CoursesContent() {
   const displayedCourses = filteredCourses.slice(0, visibleCount);
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-4">
+    <div className="space-y-9 pb-8">
+      <div className="flex flex-col justify-between gap-5 border-b border-border pb-6 sm:flex-row sm:items-end">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tightest text-foreground">
-            Course Catalog
+          <p className="eyebrow">The course library · {COURSES.length} curated options</p>
+          <h1 className="display-title mt-3 text-4xl leading-tight sm:text-5xl">
+            Find your next good lesson.
           </h1>
-          <p className="text-xs text-muted mt-1">
-            Browse {COURSES.length} curated, open-access and verified professional courses.
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+            Browse courses by topic, time, price, and format. Your learning direction and match scores stay close as you explore.
           </p>
         </div>
 
         {/* View Mode & Mobile Filter Trigger */}
         <div className="flex items-center gap-2 self-start sm:self-center">
-          <div className="flex items-center border border-border rounded-button p-0.5 bg-surface">
+          <div className="flex items-center rounded-full border border-border bg-surface p-1">
             <button
               onClick={() => setViewMode("grid")}
-              className={`p-1.5 rounded-sm transition-colors ${
-                viewMode === "grid" ? "bg-background text-foreground shadow-sm" : "text-muted"
+              className={`rounded-full p-2 transition-colors ${
+                viewMode === "grid" ? "bg-surface text-foreground shadow-sm" : "text-muted"
               }`}
+              aria-pressed={viewMode === "grid"}
               aria-label="Grid view"
             >
-              <LayoutGrid className="h-3.5 w-3.5" />
+              <LayoutGrid className="h-4 w-4" />
             </button>
             <button
               onClick={() => setViewMode("list")}
-              className={`p-1.5 rounded-sm transition-colors ${
-                viewMode === "list" ? "bg-background text-foreground shadow-sm" : "text-muted"
+              className={`rounded-full p-2 transition-colors ${
+                viewMode === "list" ? "bg-surface text-foreground shadow-sm" : "text-muted"
               }`}
+              aria-pressed={viewMode === "list"}
               aria-label="List view"
             >
-              <List className="h-3.5 w-3.5" />
+              <List className="h-4 w-4" />
             </button>
           </div>
 
@@ -215,7 +217,7 @@ function CoursesContent() {
       </div>
 
       {/* Search & Sort Controls */}
-      <div className="flex flex-col sm:flex-row items-center gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex-1 w-full">
           <SearchBar value={searchQuery} onChange={setSearchQuery} />
         </div>
@@ -238,7 +240,7 @@ function CoursesContent() {
       </div>
 
       {/* Desktop Filters Panel */}
-      <div className="hidden sm:block p-4 rounded-card border border-border bg-surface">
+      <div className="hidden rounded-[1.4rem] border border-border/80 bg-surface p-5 sm:block">
         <Filters
           filters={filters}
           onChange={setFilters}
@@ -247,8 +249,8 @@ function CoursesContent() {
       </div>
 
       {/* Course Count Summary */}
-      <div className="flex items-center justify-between text-xs text-muted">
-        <span>Showing {displayedCourses.length} of {filteredCourses.length} courses</span>
+      <div className="flex items-center justify-between border-b border-border pb-3 text-xs text-muted">
+        <span>Showing <strong className="font-semibold text-foreground">{displayedCourses.length}</strong> of {filteredCourses.length} courses</span>
         {assessment && (
           <span className="flex items-center gap-1 text-accent font-medium">
             <Sparkles className="h-3 w-3" />
@@ -262,7 +264,7 @@ function CoursesContent() {
         <div
           className={
             viewMode === "grid"
-              ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+              ? "grid grid-cols-1 gap-5 lg:grid-cols-2 2xl:grid-cols-3"
               : "space-y-3"
           }
         >

@@ -21,7 +21,7 @@ export function ActivityHeatmap() {
   ];
 
   return (
-    <div className="p-4 rounded-card border border-border bg-background space-y-3">
+    <div className="p-4 rounded-card border border-border bg-surface space-y-3">
       <div className="flex items-center justify-between text-xs">
         <span className="font-semibold text-foreground">Learning Activity</span>
         <span className="text-[11px] font-mono text-muted">Past 4 weeks · 18 active days</span>

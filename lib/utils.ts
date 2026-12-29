@@ -18,3 +18,7 @@ export function formatHours(hours: number): string {
   if (hours < 1) return "< 1 hr";
   return `${hours} hrs`;
 }
+
+export function formatNumber(value: number): string {
+  return new Intl.NumberFormat("en-US").format(value);
+}

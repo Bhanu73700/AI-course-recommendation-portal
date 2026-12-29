@@ -148,7 +148,7 @@ export function Dropzone({ onAnalyze, isAnalyzing }: DropzoneProps) {
             value={pastedText}
             onChange={(e) => setPastedText(e.target.value)}
             placeholder="Paste your resume plain text or Markdown here..."
-            className="w-full h-56 p-4 rounded-card border border-border bg-background text-foreground text-xs font-mono leading-relaxed focus:outline-none focus:ring-1 focus:ring-accent resize-y"
+            className="w-full h-56 p-4 rounded-card border border-border bg-surface text-foreground text-xs font-mono leading-relaxed focus:outline-none focus:ring-1 focus:ring-accent resize-y"
           />
 
           <div className="flex justify-end">
@@ -170,7 +170,7 @@ export function Dropzone({ onAnalyze, isAnalyzing }: DropzoneProps) {
             }}
             onDragLeave={() => setIsDragOver(false)}
             onDrop={handleDrop}
-            className={`border-2 border-dashed rounded-card p-8 flex flex-col items-center justify-center text-center transition-colors cursor-pointer bg-background ${
+            className={`border-2 border-dashed rounded-card p-8 flex flex-col items-center justify-center text-center transition-colors cursor-pointer bg-surface ${
               isDragOver
                 ? "border-accent bg-accent-soft/30"
                 : "border-border hover:border-foreground/40"

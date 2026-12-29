@@ -19,12 +19,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CourseAI — AI Course Recommendation & Career Roadmap Platform",
+  title: "CourseAI — The Learning Atlas",
   description:
-    "Deterministic AI course recommendations, skill-gap analysis, and interactive career roadmaps. 100% local, zero tracking.",
+    "Build a learning path around your skills, schedule, and career direction with transparent course matches and an interactive career roadmap.",
   openGraph: {
-    title: "CourseAI — AI Course Recommendation & Career Roadmap Platform",
-    description: "Transparent, deterministic skill-gap and course matching engine.",
+    title: "CourseAI — The Learning Atlas",
+    description: "A thoughtful route from your current skills to your next career chapter.",
     type: "website",
   },
 };
@@ -35,10 +35,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="min-h-screen flex flex-col font-sans pb-16 lg:pb-0">
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
-        <main className="flex-1 max-w-content mx-auto w-full px-4 sm:px-6 py-6 sm:py-8">
+        <main id="main-content" className="flex-1 max-w-content mx-auto w-full px-4 sm:px-7 lg:px-10 py-7 sm:py-10">
           {children}
         </main>
         <Footer />

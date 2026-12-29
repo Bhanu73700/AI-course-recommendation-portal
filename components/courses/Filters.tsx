@@ -99,7 +99,7 @@ export function Filters({ filters, onChange, availableSubGroups }: FiltersProps)
               className={`px-2 py-0.5 text-xs rounded-md border transition-colors ${
                 filters.subGroup === "all"
                   ? "bg-accent-soft text-accent border-accent/30 font-medium"
-                  : "bg-background border-border text-muted hover:text-foreground"
+                  : "bg-surface border-border text-muted hover:text-foreground"
               }`}
             >
               All Topics
@@ -111,7 +111,7 @@ export function Filters({ filters, onChange, availableSubGroups }: FiltersProps)
                 className={`px-2 py-0.5 text-xs rounded-md border transition-colors ${
                   filters.subGroup === sg
                     ? "bg-accent-soft text-accent border-accent/30 font-medium"
-                    : "bg-background border-border text-muted hover:text-foreground"
+                    : "bg-surface border-border text-muted hover:text-foreground"
                 }`}
               >
                 {sg}
