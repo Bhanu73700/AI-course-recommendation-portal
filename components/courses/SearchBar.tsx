@@ -16,10 +16,13 @@ export function SearchBar({
   placeholder = "Search by course title, skill (e.g. 'compose', 'react'), or provider...",
 }: SearchBarProps) {
   const [localVal, setLocalVal] = React.useState(value);
+  const [previousValue, setPreviousValue] = React.useState(value);
 
-  React.useEffect(() => {
+  // Synchronize external resets without an extra effect-driven render.
+  if (value !== previousValue) {
+    setPreviousValue(value);
     setLocalVal(value);
-  }, [value]);
+  }
 
   React.useEffect(() => {
     const handler = setTimeout(() => {
@@ -35,7 +38,7 @@ export function SearchBar({
         value={localVal}
         onChange={(e) => setLocalVal(e.target.value)}
         placeholder={placeholder}
-        className="pl-9 pr-8 h-10 text-xs sm:text-sm bg-background border-border shadow-none"
+        className="pl-9 pr-8 h-10 text-xs sm:text-sm bg-surface border-border shadow-none"
       />
       {localVal && (
         <button

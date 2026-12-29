@@ -37,7 +37,7 @@ export function BudgetSelector({ value, onChange }: BudgetSelectorProps) {
               className={`p-4 rounded-card border text-left transition-all ${
                 isSelected
                   ? "border-accent ring-1 ring-accent bg-accent-soft/30"
-                  : "border-border hover:border-foreground/30 bg-background"
+                  : "border-border hover:border-foreground/30 bg-surface"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -74,7 +74,7 @@ export function BudgetSelector({ value, onChange }: BudgetSelectorProps) {
               const val = Math.max(0, parseInt(e.target.value, 10) || 0);
               onChange(val);
             }}
-            className="w-24 text-xs font-mono h-8 bg-background"
+            className="w-24 text-xs font-mono h-8 bg-surface"
           />
         </div>
       </div>

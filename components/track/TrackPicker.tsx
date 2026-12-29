@@ -10,18 +10,19 @@ import { ArrowRight, Compass } from "lucide-react";
 import { TrackId } from "@/types";
 
 export function TrackPicker() {
+  const hasHydrated = useAppStore((state) => state.hasHydrated);
+  if (!hasHydrated) {
+    return <div className="py-12 text-center text-sm text-muted">Loading learning tracks...</div>;
+  }
+  return <TrackPickerForm />;
+}
+
+function TrackPickerForm() {
   const router = useRouter();
-  const { track, setTrack, extraTracks, setExtraTracks, hasHydrated } = useAppStore();
+  const { track, setTrack, extraTracks, setExtraTracks } = useAppStore();
 
-  const [selectedPrimary, setSelectedPrimary] = React.useState<TrackId>(track || "web");
-  const [selectedSecondary, setSelectedSecondary] = React.useState<TrackId[]>(extraTracks || []);
-
-  React.useEffect(() => {
-    if (hasHydrated && track) {
-      setSelectedPrimary(track);
-      setSelectedSecondary(extraTracks);
-    }
-  }, [hasHydrated, track, extraTracks]);
+  const [selectedPrimary, setSelectedPrimary] = React.useState<TrackId>(track ?? "web");
+  const [selectedSecondary, setSelectedSecondary] = React.useState<TrackId[]>(extraTracks ?? []);
 
   const handleSelectPrimary = (id: TrackId) => {
     setSelectedPrimary(id);

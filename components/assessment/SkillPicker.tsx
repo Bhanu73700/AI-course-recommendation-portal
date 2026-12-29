@@ -71,7 +71,7 @@ export function SkillPicker({ selectedSkills, onChange, track }: SkillPickerProp
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search skills (e.g. JavaScript, Kotlin, Docker, Git)..."
-            className="pl-8 text-xs h-9 bg-background"
+            className="pl-8 text-xs h-9 bg-surface"
           />
         </div>
 
@@ -101,7 +101,7 @@ export function SkillPicker({ selectedSkills, onChange, track }: SkillPickerProp
                 onClick={() => toggleSkill(skill.slug)}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs transition-colors border ${
                   isSelected
-                    ? "bg-accent text-white border-accent font-medium"
+                    ? "bg-accent text-background border-accent font-medium"
                     : "bg-surface border-border text-foreground hover:border-foreground/30"
                 }`}
               >

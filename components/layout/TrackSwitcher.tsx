@@ -38,10 +38,10 @@ export function TrackSwitcher() {
   return (
     <div className="flex items-center gap-1.5">
       <Select value={track} onValueChange={(val) => setTrack(val as TrackId)}>
-        <SelectTrigger className="h-8 px-2.5 text-xs bg-surface border-border text-foreground hover:border-foreground/30 focus:ring-0">
-          <div className="flex items-center gap-2 truncate">
-            {TRACK_ICONS[track]}
-            <span className="font-medium truncate">{currentMeta?.name || "Track"}</span>
+        <SelectTrigger className="navbar-track-trigger h-9 w-auto min-w-0 max-w-[180px] rounded-full px-3 text-xs">
+          <div className="flex min-w-0 items-center gap-2 truncate">
+            <span className="navbar-track-dot" aria-hidden="true" />
+            <span className="truncate font-medium">{currentMeta?.name || "Track"}</span>
           </div>
         </SelectTrigger>
         <SelectContent align="end" className="w-56">

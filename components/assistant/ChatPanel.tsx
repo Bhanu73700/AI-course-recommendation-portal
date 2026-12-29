@@ -12,6 +12,21 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ChatMessage, Course } from "@/types";
 
+function createChatMessage(
+  sender: ChatMessage["sender"],
+  text: string,
+  extra: Pick<ChatMessage, "suggestedCourses" | "quickReplies"> = {},
+): ChatMessage {
+  const now = new Date();
+  return {
+    ...extra,
+    id: `${sender}-${now.getTime()}-${Math.random().toString(36).slice(2)}`,
+    sender,
+    text,
+    timestamp: now.toISOString(),
+  };
+}
+
 export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
   const {
     chatHistory,
@@ -40,12 +55,7 @@ export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
 
     setInput("");
 
-    const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
-      sender: "user",
-      text: textToSend,
-      timestamp: new Date().toISOString(),
-    };
+    const userMsg = createChatMessage("user", textToSend);
     addChatMessage(userMsg);
     setIsTyping(true);
 
@@ -59,14 +69,10 @@ export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
 
       // Simulate a fast natural typing delay (250-400ms)
       setTimeout(() => {
-        const assistantMsg: ChatMessage = {
-          id: `a-${Date.now()}`,
-          sender: "assistant",
-          text: response.text,
-          timestamp: new Date().toISOString(),
+        const assistantMsg = createChatMessage("assistant", response.text, {
           suggestedCourses: response.suggestedCourses,
           quickReplies: response.quickReplies,
-        };
+        });
         addChatMessage(assistantMsg);
         setIsTyping(false);
       }, 350);
@@ -83,7 +89,7 @@ export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
   };
 
   return (
-    <div className={`flex flex-col h-full bg-background border border-border rounded-card overflow-hidden ${isFloating ? "shadow-xl" : ""}`}>
+    <div className={`flex flex-col h-full bg-surface border border-border rounded-card overflow-hidden ${isFloating ? "shadow-xl" : ""}`}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
         <div className="flex items-center gap-2">
@@ -132,7 +138,7 @@ export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
               <div
                 className={`p-3 rounded-card leading-relaxed ${
                   msg.sender === "user"
-                    ? "bg-accent text-white rounded-tr-none"
+                    ? "bg-accent text-background rounded-tr-none"
                     : "bg-surface border border-border text-foreground rounded-tl-none whitespace-pre-line"
                 }`}
               >
@@ -145,7 +151,7 @@ export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
                     {msg.suggestedCourses.map((c: Course) => (
                       <div
                         key={c.id}
-                        className="p-2.5 rounded-lg border border-border bg-background flex items-center justify-between gap-2 hover:border-accent transition-colors"
+                        className="p-2.5 rounded-lg border border-border bg-surface flex items-center justify-between gap-2 hover:border-accent transition-colors"
                       >
                         <div className="min-w-0">
                           <p className="font-medium text-xs text-foreground truncate">{c.title}</p>
@@ -179,7 +185,7 @@ export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
                   <button
                     key={qr}
                     onClick={() => handleSend(qr)}
-                    className="text-[11px] bg-background hover:bg-accent-soft hover:text-accent border border-border rounded-full px-2.5 py-1 text-muted transition-colors flex items-center gap-1"
+                    className="text-[11px] bg-surface hover:bg-accent-soft hover:text-accent border border-border rounded-full px-2.5 py-1 text-muted transition-colors flex items-center gap-1"
                   >
                     <Sparkles className="h-2.5 w-2.5 text-accent" />
                     {qr}
@@ -214,7 +220,7 @@ export function ChatPanel({ isFloating = false }: { isFloating?: boolean }) {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Ask about skills, study plans, or course comparisons..."
-            className="text-xs bg-background h-9 shadow-none"
+            className="text-xs bg-surface h-9 shadow-none"
             disabled={isTyping}
           />
           <Button

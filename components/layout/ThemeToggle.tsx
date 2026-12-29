@@ -20,7 +20,12 @@ export function ThemeToggle() {
 
   if (!hasHydrated) {
     return (
-      <Button variant="ghost" size="icon" aria-label="Toggle theme" className="w-8 h-8 text-muted">
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="Toggle theme"
+        className="navbar-icon-button navbar-theme-toggle"
+      >
         <Sun className="h-4 w-4" />
       </Button>
     );
@@ -32,7 +37,8 @@ export function ThemeToggle() {
       size="icon"
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      className="w-8 h-8 text-muted hover:text-foreground transition-colors"
+      aria-pressed={theme === "dark"}
+      className="navbar-icon-button navbar-theme-toggle"
     >
       {theme === "dark" ? (
         <Sun className="h-4 w-4 transition-transform rotate-0 scale-100" />

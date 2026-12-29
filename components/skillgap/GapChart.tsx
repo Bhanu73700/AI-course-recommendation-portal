@@ -16,12 +16,16 @@ interface GapChartProps {
   analysis: SkillGapAnalysis;
 }
 
-export function GapChart({ analysis }: GapChartProps) {
-  const [isMounted, setIsMounted] = React.useState(false);
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
+export function GapChart({ analysis }: GapChartProps) {
+  const isMounted = React.useSyncExternalStore(
+    subscribeToHydration,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
 
   if (!isMounted) {
     return (
@@ -39,7 +43,7 @@ export function GapChart({ analysis }: GapChartProps) {
   ].slice(0, 8); // Top 8 skills
 
   return (
-    <div className="rounded-card border border-border bg-background p-5 space-y-4">
+    <div className="rounded-card border border-border bg-surface p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div>
           <h4 className="font-semibold text-sm text-foreground">Competency Distribution</h4>

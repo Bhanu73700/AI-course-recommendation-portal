@@ -33,7 +33,7 @@ export function PhaseCard({
 
   return (
     <div
-      className={`rounded-card border transition-all duration-200 p-5 bg-background ${
+      className={`rounded-[1.4rem] border p-6 transition-all duration-200 bg-surface sm:p-7 ${
         isPhaseCompleted
           ? "border-success/40 bg-success/5"
           : isUnlocked
@@ -42,14 +42,14 @@ export function PhaseCard({
       }`}
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border/60">
+      <div className="flex flex-col justify-between gap-3 border-b border-border/60 pb-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2.5">
           <div
             className={`h-7 w-7 rounded-full flex items-center justify-center font-mono text-xs font-semibold ${
               isPhaseCompleted
-                ? "bg-success text-white"
+                ? "bg-success text-background"
                 : isUnlocked
-                ? "bg-accent text-white"
+                ? "bg-accent text-background"
                 : "bg-surface border border-border text-muted"
             }`}
           >
@@ -63,8 +63,8 @@ export function PhaseCard({
           </div>
 
           <div>
-            <h3 className="font-semibold text-base text-foreground">{phase.title}</h3>
-            <p className="text-xs text-muted leading-relaxed">{phase.goal}</p>
+            <h3 className="font-serif text-xl font-semibold text-foreground sm:text-2xl">{phase.title}</h3>
+            <p className="mt-1 text-xs leading-relaxed text-muted">{phase.goal}</p>
           </div>
         </div>
 
@@ -74,69 +74,78 @@ export function PhaseCard({
         </div>
       </div>
 
-      {/* Skills learned in this phase */}
-      {phase.skills.length > 0 && (
-        <div className="py-3 flex flex-wrap items-center gap-1.5 border-b border-border/50">
-          <span className="text-[11px] text-muted mr-1">Skills:</span>
-          {phase.skills.map((sk) => (
-            <span
-              key={sk}
-              className="text-[10px] px-2 py-0.5 rounded-full bg-surface border border-border text-foreground font-mono"
-            >
-              {sk}
+      {(phase.skills.length > 0 || assignedCourses.length > 0 || phase.project) && (
+        <details className="border-b border-border/50 py-3">
+          <summary className="text-sm font-semibold text-accent">
+            Phase resources
+            <span className="ml-2 text-xs font-normal text-muted">
+              {phase.skills.length} skills · {assignedCourses.length} courses
             </span>
-          ))}
-        </div>
-      )}
-
-      {/* Assigned Recommended Courses */}
-      {assignedCourses.length > 0 && (
-        <div className="py-3 border-b border-border/50 space-y-2">
-          <p className="text-[11px] font-mono uppercase text-muted tracking-label flex items-center gap-1.5">
-            <BookOpen className="h-3 w-3 text-accent" />
-            Assigned Courses:
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {assignedCourses.map((c) => (
-              <div
-                key={c.id}
-                className="p-2.5 rounded-md border border-border bg-surface flex items-center justify-between gap-2 text-xs"
-              >
-                <div className="min-w-0">
-                  <p className="font-medium text-foreground truncate">{c.title}</p>
-                  <p className="text-[10px] text-muted">
-                    {c.provider} · {c.durationHours} hrs · {c.priceUSD === 0 ? "Free" : `$${c.priceUSD}`}
-                  </p>
-                </div>
-                <Link href={`/courses/${c.id}`}>
-                  <Button variant="ghost" size="sm" className="h-6 px-2 text-[10px] gap-1 flex-shrink-0">
-                    <span>View</span>
-                    <ExternalLink className="h-2.5 w-2.5" />
-                  </Button>
-                </Link>
+          </summary>
+          <div className="mt-3 space-y-3">
+            {phase.skills.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-xs font-semibold text-muted">Skills to build:</span>
+                {phase.skills.map((sk) => (
+                  <span
+                    key={sk}
+                    className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-foreground"
+                  >
+                    {sk}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      )}
+            )}
 
-      {/* Capstone Project */}
-      {phase.project && (
-        <div className="py-3 border-b border-border/50 space-y-1 bg-surface/50 -mx-5 px-5">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-            <FolderGit2 className="h-3.5 w-3.5 text-accent" />
-            <span>Capstone Milestone: {phase.project.title}</span>
+            {assignedCourses.length > 0 && (
+              <div className="space-y-2">
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-muted">
+                  <BookOpen className="h-4 w-4 text-accent" />
+                  Assigned courses
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {assignedCourses.map((c) => (
+                    <div
+                      key={c.id}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-border/80 bg-surface/75 p-3 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-foreground">{c.title}</p>
+                        <p className="text-xs text-muted">
+                          {c.provider} · {c.durationHours} hrs · {c.priceUSD === 0 ? "Free" : `$${c.priceUSD}`}
+                        </p>
+                      </div>
+                      <Link href={`/courses/${c.id}`}>
+                        <Button variant="ghost" size="sm" className="h-8 flex-shrink-0 gap-1 px-2">
+                          <span>View</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </Button>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {phase.project && (
+              <div className="space-y-1 rounded-xl bg-surface/70 p-3">
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                  <FolderGit2 className="h-4 w-4 text-accent" />
+                  <span>Capstone: {phase.project.title}</span>
+                </div>
+                <p className="text-sm leading-relaxed text-muted">
+                  {phase.project.description}
+                </p>
+              </div>
+            )}
           </div>
-          <p className="text-xs text-muted leading-relaxed">
-            {phase.project.description}
-          </p>
-        </div>
+        </details>
       )}
 
       {/* Checkpoints Checklist */}
       <div className="pt-3 space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-mono text-[11px] text-muted uppercase tracking-label">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
             Phase Checkpoints
           </span>
           <span className="font-mono text-[11px] text-muted">

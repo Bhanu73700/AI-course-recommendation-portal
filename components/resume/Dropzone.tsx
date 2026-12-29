@@ -75,9 +75,11 @@ export function Dropzone({ onAnalyze, isAnalyzing }: DropzoneProps) {
         // Dynamic import of pdfjs
         const pdfjs = await import("pdfjs-dist");
         // Use unpkg worker
-        pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+        pdfjs.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
-        const loadingTask = pdfjs.getDocument({ data: arrayBuffer });
+        const loadingTask = pdfjs.getDocument({
+          data: new Uint8Array(arrayBuffer),
+        });
         const pdf = await loadingTask.promise;
         let fullText = "";
 
@@ -96,7 +98,9 @@ export function Dropzone({ onAnalyze, isAnalyzing }: DropzoneProps) {
           throw new Error("PDF text stream was empty or scanned image.");
         }
       } else {
-        throw new Error("Unsupported format. Please upload .txt, .pdf, or .docx");
+        throw new Error(
+          "Unsupported format. Please upload .txt, .pdf, or .docx",
+        );
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "File parsing failed";
@@ -115,11 +119,17 @@ export function Dropzone({ onAnalyze, isAnalyzing }: DropzoneProps) {
 
   return (
     <div className="space-y-4">
-      <Tabs value={tab} onValueChange={(v) => setTab(v as "paste" | "upload")} className="w-full">
+      <Tabs
+        value={tab}
+        onValueChange={(v) => setTab(v as "paste" | "upload")}
+        className="w-full"
+      >
         <div className="flex items-center justify-between pb-2">
           <TabsList>
             <TabsTrigger value="paste">Paste Text</TabsTrigger>
-            <TabsTrigger value="upload">Upload File (.pdf, .docx, .txt)</TabsTrigger>
+            <TabsTrigger value="upload">
+              Upload File (.pdf, .docx, .txt)
+            </TabsTrigger>
           </TabsList>
 
           <Button
@@ -138,7 +148,7 @@ export function Dropzone({ onAnalyze, isAnalyzing }: DropzoneProps) {
             value={pastedText}
             onChange={(e) => setPastedText(e.target.value)}
             placeholder="Paste your resume plain text or Markdown here..."
-            className="w-full h-56 p-4 rounded-card border border-border bg-background text-foreground text-xs font-mono leading-relaxed focus:outline-none focus:ring-1 focus:ring-accent resize-y"
+            className="w-full h-56 p-4 rounded-card border border-border bg-surface text-foreground text-xs font-mono leading-relaxed focus:outline-none focus:ring-1 focus:ring-accent resize-y"
           />
 
           <div className="flex justify-end">
@@ -160,12 +170,14 @@ export function Dropzone({ onAnalyze, isAnalyzing }: DropzoneProps) {
             }}
             onDragLeave={() => setIsDragOver(false)}
             onDrop={handleDrop}
-            className={`border-2 border-dashed rounded-card p-8 flex flex-col items-center justify-center text-center transition-colors cursor-pointer bg-background ${
+            className={`border-2 border-dashed rounded-card p-8 flex flex-col items-center justify-center text-center transition-colors cursor-pointer bg-surface ${
               isDragOver
                 ? "border-accent bg-accent-soft/30"
                 : "border-border hover:border-foreground/40"
             }`}
-            onClick={() => document.getElementById("resume-file-input")?.click()}
+            onClick={() =>
+              document.getElementById("resume-file-input")?.click()
+            }
           >
             <input
               id="resume-file-input"
@@ -184,7 +196,8 @@ export function Dropzone({ onAnalyze, isAnalyzing }: DropzoneProps) {
               {fileName ? fileName : "Drag & drop your resume file here"}
             </p>
             <p className="text-xs text-muted mt-1">
-              Supports .pdf, .docx, and .txt files (Processed 100% locally in your browser)
+              Supports .pdf, .docx, and .txt files (Processed 100% locally in
+              your browser)
             </p>
           </div>
 

@@ -22,7 +22,7 @@ export default function Login() {
   return (
     <div className="max-w-md mx-auto py-12 space-y-6">
       <div className="text-center space-y-2">
-        <div className="h-10 w-10 rounded-full bg-accent text-white flex items-center justify-center font-bold text-sm mx-auto shadow-sm">
+        <div className="h-10 w-10 rounded-full bg-accent text-background flex items-center justify-center font-bold text-sm mx-auto shadow-sm">
           CA
         </div>
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">
@@ -33,7 +33,7 @@ export default function Login() {
         </p>
       </div>
 
-      <form onSubmit={go} className="p-6 rounded-card border border-border bg-background space-y-4">
+      <form onSubmit={go} className="p-6 rounded-card border border-border bg-surface space-y-4">
         <div className="space-y-1.5">
           <label className="text-xs font-medium text-foreground block">Your Name</label>
           <Input

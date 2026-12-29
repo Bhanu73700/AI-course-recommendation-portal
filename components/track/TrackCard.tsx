@@ -34,32 +34,36 @@ export function TrackCard({
 
   return (
     <div
-      onClick={() => onSelectPrimary(track.id)}
       className={cn(
-        "group relative flex flex-col justify-between p-5 rounded-card border transition-all duration-150 cursor-pointer text-left bg-background",
+        "group relative flex min-h-64 flex-col justify-between rounded-[1.4rem] border p-6 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-7",
         isPrimary
-          ? "border-accent ring-1 ring-accent bg-accent-soft/30"
+          ? "border-accent bg-accent-soft/60 ring-1 ring-accent/20"
           : isSecondary
           ? "border-accent/40 bg-surface"
-          : "border-border hover:border-foreground/40 bg-background"
+          : "border-border/80 bg-surface hover:border-accent/40"
       )}
     >
-      <div>
-        <div className="flex items-center justify-between mb-3">
-          <div
+      <button
+        type="button"
+        onClick={() => onSelectPrimary(track.id)}
+        aria-pressed={isPrimary}
+        className="w-full rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        <span className="mb-6 flex items-center justify-between">
+          <span
             className={cn(
-              "h-10 w-10 rounded-lg flex items-center justify-center transition-colors",
+              "flex h-14 w-14 items-center justify-center rounded-full transition-colors",
               isPrimary
-                ? "bg-accent text-white"
-                : "bg-surface border border-border text-foreground group-hover:text-accent group-hover:border-accent/40"
+                ? "bg-accent text-background"
+                : "bg-accent-soft text-accent group-hover:bg-accent group-hover:text-background"
             )}
           >
-            <IconComponent className="h-5 w-5" />
-          </div>
+            <IconComponent className="h-6 w-6" />
+          </span>
 
-          <div className="flex items-center gap-1.5">
+          <span className="flex items-center gap-1.5">
             {isPrimary ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent text-white text-[10px] font-semibold tracking-wide">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent text-background text-[10px] font-semibold tracking-wide">
                 <Check className="h-3 w-3" />
                 Primary
               </span>
@@ -67,35 +71,30 @@ export function TrackCard({
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-soft text-accent border border-accent/20 text-[10px] font-medium">
                 Interest
               </span>
-            ) : (
-              <span className="text-[11px] font-mono text-muted">
-                {courseCount} courses
-              </span>
-            )}
-          </div>
-        </div>
+            ) : null}
+          </span>
+        </span>
 
-        <h3 className="font-semibold text-base text-foreground mb-1 group-hover:text-accent transition-colors">
+        <span className="mb-2 block font-serif text-2xl font-semibold leading-tight text-foreground transition-colors group-hover:text-accent">
           {track.name}
-        </h3>
-        <p className="text-xs text-muted leading-relaxed line-clamp-2">
+        </span>
+        <span className="block text-sm leading-6 text-muted">
           {track.description}
-        </p>
-      </div>
+        </span>
+      </button>
 
-      <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-[11px]">
-        <span className="text-muted font-mono">{courseCount} courses available</span>
+      <div className="mt-7 flex items-center justify-between gap-2 border-t border-border/60 pt-4 text-[11px]">
+        <span className="font-medium text-muted">{courseCount} courses to explore</span>
         <button
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleSecondary(track.id);
-          }}
+          onClick={() => onToggleSecondary(track.id)}
+          aria-pressed={isSecondary}
+          disabled={isPrimary}
           className={cn(
-            "text-[10px] px-2 py-0.5 rounded transition-colors",
+            "rounded-full px-3 py-2 text-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40",
             isSecondary
-              ? "text-danger hover:underline"
-              : "text-muted hover:text-foreground"
+              ? "bg-danger/10 text-danger hover:bg-danger/15"
+              : "bg-surface text-muted hover:bg-accent-soft hover:text-accent"
           )}
         >
           {isSecondary ? "Remove secondary" : "+ Also interested"}

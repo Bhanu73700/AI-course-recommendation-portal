@@ -59,8 +59,8 @@ export default function Compare() {
                 onClick={() => toggleCourse(c.id)}
                 className={`text-xs px-2.5 py-1 rounded-md border transition-colors flex items-center gap-1.5 ${
                   isSelected
-                    ? "bg-accent text-white border-accent"
-                    : "bg-background border-border text-foreground hover:border-foreground/30"
+                    ? "bg-accent text-background border-accent"
+                    : "bg-surface border-border text-foreground hover:border-foreground/30"
                 }`}
               >
                 {isSelected ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3 text-muted" />}
@@ -77,7 +77,7 @@ export default function Compare() {
           {selectedCourses.map((c) => (
             <div
               key={c.id}
-              className="p-5 rounded-card border border-border bg-background space-y-4 text-xs"
+              className="p-5 rounded-card border border-border bg-surface space-y-4 text-xs"
             >
               <div className="flex justify-between items-start">
                 <div>

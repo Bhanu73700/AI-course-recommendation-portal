@@ -1,0 +1,773 @@
+[
+  {
+    "id": "verified-udemy-html-css",
+    "title": "HTML and CSS Foundations",
+    "provider": "Udemy",
+    "track": "web",
+    "subGroup": "HTML/CSS Foundations",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "html",
+      "css"
+    ],
+    "prerequisites": [],
+    "durationHours": 1.08,
+    "priceUSD": 0,
+    "rating": 4.4,
+    "ratingCount": 2131,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Learn markup, page styling, layout, responsive media queries and CSS animations.",
+    "outcomes": [
+      "Practice html, css"
+    ],
+    "careerTags": [
+      "frontend-developer",
+      "fullstack-developer"
+    ],
+    "url": "https://www.udemy.com/course/html-and-css-foundations/",
+    "updatedYear": 2017,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-javascript",
+    "title": "JavaScript - Your very first lessons",
+    "provider": "Udemy",
+    "track": "web",
+    "subGroup": "JavaScript",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "javascript",
+      "dom"
+    ],
+    "prerequisites": [],
+    "durationHours": 1.58,
+    "priceUSD": 0,
+    "rating": 4.5,
+    "ratingCount": 100,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "An introduction to variables, conditional logic, events and basic browser interaction.",
+    "outcomes": [
+      "Practice javascript, dom"
+    ],
+    "careerTags": [
+      "frontend-developer",
+      "fullstack-developer"
+    ],
+    "url": "https://www.udemy.com/course/javascript-beginner-lessons/",
+    "updatedYear": 2020,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-react",
+    "title": "React JS Frontend Web Development for Beginners",
+    "provider": "Udemy",
+    "track": "web",
+    "subGroup": "React & Next.js",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "javascript",
+      "react",
+      "rest-apis"
+    ],
+    "prerequisites": [],
+    "durationHours": 2.82,
+    "priceUSD": 0,
+    "rating": 4.5,
+    "ratingCount": 8351,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 1,
+    "description": "Practice modern JavaScript, React hooks and requests to external APIs through a news application.",
+    "outcomes": [
+      "Practice javascript, react, rest-apis"
+    ],
+    "careerTags": [
+      "frontend-developer",
+      "fullstack-developer"
+    ],
+    "url": "https://www.udemy.com/course/react-tutorial/",
+    "updatedYear": 2025,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-fcc-responsive",
+    "title": "Responsive Web Design Certification (Legacy 2022 curriculum)",
+    "provider": "freeCodeCamp",
+    "track": "web",
+    "subGroup": "HTML/CSS Foundations",
+    "level": "Beginner",
+    "format": "Project-based",
+    "skills": [
+      "html",
+      "css",
+      "accessibility"
+    ],
+    "prerequisites": [],
+    "durationHours": 300.0,
+    "priceUSD": 0,
+    "rating": 0,
+    "ratingCount": 0,
+    "language": "English",
+    "hasCertificate": true,
+    "projectsCount": 20,
+    "description": "Build responsive web pages through interactive practice and certification projects.",
+    "outcomes": [
+      "Practice html, css, accessibility"
+    ],
+    "careerTags": [
+      "frontend-developer",
+      "fullstack-developer"
+    ],
+    "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+    "updatedYear": 2021,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "The provider's 2021 curriculum announcement estimates 300 hours for the legacy curriculum. Check current certificate availability before enrolling. No provider rating was published."
+  },
+  {
+    "id": "verified-udemy-kotlin",
+    "title": "Kotlin at Light Speed",
+    "provider": "Udemy",
+    "track": "android",
+    "subGroup": "Kotlin Basics",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "kotlin"
+    ],
+    "prerequisites": [],
+    "durationHours": 1.8,
+    "priceUSD": 0,
+    "rating": 4.6,
+    "ratingCount": 125,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "An accelerated tour of core Kotlin language concepts.",
+    "outcomes": [
+      "Practice kotlin"
+    ],
+    "careerTags": [
+      "android-developer-junior",
+      "android-developer-mid"
+    ],
+    "url": "https://www.udemy.com/course/kotlin-fast-track-course/",
+    "updatedYear": 2024,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-google-compose-unit1",
+    "title": "Android Basics with Compose: Your first Android app",
+    "provider": "Android Developers",
+    "track": "android",
+    "subGroup": "Android Fundamentals",
+    "level": "Beginner",
+    "format": "Project-based",
+    "skills": [
+      "kotlin",
+      "android-studio",
+      "jetpack-compose"
+    ],
+    "prerequisites": [],
+    "durationHours": 10.0,
+    "priceUSD": 0,
+    "rating": 0,
+    "ratingCount": 0,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 1,
+    "description": "Start Kotlin programming, install Android Studio and create an initial Android interface.",
+    "outcomes": [
+      "Practice kotlin, android-studio, jetpack-compose"
+    ],
+    "careerTags": [
+      "android-developer-junior",
+      "android-developer-mid"
+    ],
+    "url": "https://developer.android.com/courses/android-basics-compose/unit-1",
+    "updatedYear": 0,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Official Android training unit; provider lists 10 hours. Rating and overall update year are not published."
+  },
+  {
+    "id": "verified-google-compose-unit2",
+    "title": "Android Basics with Compose: Building app UI",
+    "provider": "Android Developers",
+    "track": "android",
+    "subGroup": "Jetpack Compose",
+    "level": "Beginner",
+    "format": "Project-based",
+    "skills": [
+      "kotlin-oop",
+      "jetpack-compose",
+      "android-testing"
+    ],
+    "prerequisites": [
+      "kotlin",
+      "android-studio"
+    ],
+    "durationHours": 21.0,
+    "priceUSD": 0,
+    "rating": 0,
+    "ratingCount": 0,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 1,
+    "description": "Develop interactive interfaces and practice state, Kotlin classes and automated tests.",
+    "outcomes": [
+      "Practice kotlin-oop, jetpack-compose, android-testing"
+    ],
+    "careerTags": [
+      "android-developer-junior",
+      "android-developer-mid"
+    ],
+    "url": "https://developer.android.com/courses/android-basics-compose/unit-2",
+    "updatedYear": 0,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Official Android training unit; provider lists 21 hours. Rating and overall update year are not published."
+  },
+  {
+    "id": "verified-udemy-python",
+    "title": "Python For Beginners - Learn Python Completely From Scratch",
+    "provider": "Udemy",
+    "track": "data-ai",
+    "subGroup": "Python & Math",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "python"
+    ],
+    "prerequisites": [],
+    "durationHours": 2.5,
+    "priceUSD": 0,
+    "rating": 4.5,
+    "ratingCount": 1077,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Begin writing Python programs with introductory language concepts.",
+    "outcomes": [
+      "Practice python"
+    ],
+    "careerTags": [
+      "ml-engineer"
+    ],
+    "url": "https://www.udemy.com/course/pythonbasics/",
+    "updatedYear": 2019,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-eda",
+    "title": "EDA for Neurons",
+    "provider": "Udemy",
+    "track": "data-ai",
+    "subGroup": "Data Analysis",
+    "level": "Intermediate",
+    "format": "Video",
+    "skills": [
+      "python"
+    ],
+    "prerequisites": [
+      "python"
+    ],
+    "durationHours": 1.5,
+    "priceUSD": 0,
+    "rating": 4.6,
+    "ratingCount": 11,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Explore datasets through NumPy, pandas and plotting libraries.",
+    "outcomes": [
+      "Practice python"
+    ],
+    "careerTags": [
+      "ml-engineer"
+    ],
+    "url": "https://www.udemy.com/course/eda-for-neurons/",
+    "updatedYear": 2022,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-ml",
+    "title": "Machine Learning: Making computers think!",
+    "provider": "Udemy",
+    "track": "data-ai",
+    "subGroup": "Machine Learning",
+    "level": "Intermediate",
+    "format": "Video",
+    "skills": [
+      "machine-learning",
+      "python"
+    ],
+    "prerequisites": [
+      "python"
+    ],
+    "durationHours": 1.8,
+    "priceUSD": 0,
+    "rating": 4.1,
+    "ratingCount": 284,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Get started with predictive models and the scikit-learn Python ecosystem.",
+    "outcomes": [
+      "Practice machine-learning, python"
+    ],
+    "careerTags": [
+      "ml-engineer"
+    ],
+    "url": "https://www.udemy.com/course/making-computers-think/",
+    "updatedYear": 2019,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-ms-python",
+    "title": "Write your first Python code",
+    "provider": "Microsoft Learn",
+    "track": "data-ai",
+    "subGroup": "Python & Math",
+    "level": "Beginner",
+    "format": "Interactive",
+    "skills": [
+      "python"
+    ],
+    "prerequisites": [],
+    "durationHours": 0.65,
+    "priceUSD": 0,
+    "rating": 0,
+    "ratingCount": 0,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Create simple Python programs using input, output and strings.",
+    "outcomes": [
+      "Practice python"
+    ],
+    "careerTags": [
+      "ml-engineer"
+    ],
+    "url": "https://learn.microsoft.com/en-us/training/modules/write-first-python-code/",
+    "updatedYear": 0,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Public self-study module; provider lists 39 minutes. No star rating or update year listed."
+  },
+  {
+    "id": "verified-udemy-networking",
+    "title": "Introduction to networking for complete beginners",
+    "provider": "Udemy",
+    "track": "cybersecurity",
+    "subGroup": "Network Fundamentals",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "network-security"
+    ],
+    "prerequisites": [],
+    "durationHours": 1.75,
+    "priceUSD": 0,
+    "rating": 4.6,
+    "ratingCount": 18921,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "An entry-level introduction to computer networks and communication concepts.",
+    "outcomes": [
+      "Practice network-security"
+    ],
+    "careerTags": [
+      "security-analyst"
+    ],
+    "url": "https://www.udemy.com/course/introduction-to-networking-for-complete-beginners/",
+    "updatedYear": 2026,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-cisco-cyber",
+    "title": "Introduction to Cybersecurity",
+    "provider": "Cisco Networking Academy",
+    "track": "cybersecurity",
+    "subGroup": "Security Operations",
+    "level": "Beginner",
+    "format": "Interactive",
+    "skills": [
+      "network-security",
+      "security-ops"
+    ],
+    "prerequisites": [],
+    "durationHours": 6.0,
+    "priceUSD": 0,
+    "rating": 0,
+    "ratingCount": 0,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Explore cybersecurity threats, privacy, network protection and safe computing practices.",
+    "outcomes": [
+      "Practice network-security, security-ops"
+    ],
+    "careerTags": [
+      "security-analyst"
+    ],
+    "url": "https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US",
+    "updatedYear": 0,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider lists free self-paced learning, six hours and digital badges; no star rating or last-update year published."
+  },
+  {
+    "id": "verified-udemy-cyber-roadmap",
+    "title": "Roadmap to Begin in Cybersecurity",
+    "provider": "Udemy",
+    "track": "cybersecurity",
+    "subGroup": "Security Operations",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "security-ops"
+    ],
+    "prerequisites": [],
+    "durationHours": 1.5,
+    "priceUSD": 0,
+    "rating": 4.4,
+    "ratingCount": 40,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "An orientation course for learners planning their first steps into cybersecurity careers.",
+    "outcomes": [
+      "Practice security-ops"
+    ],
+    "careerTags": [
+      "security-analyst"
+    ],
+    "url": "https://www.udemy.com/course/roadmap-to-begin-in-cybersecurity/",
+    "updatedYear": 2024,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-aws",
+    "title": "Introduction to AWS (2026) - Free course",
+    "provider": "Udemy",
+    "track": "cloud-devops",
+    "subGroup": "Cloud Basics",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "cloud-aws"
+    ],
+    "prerequisites": [],
+    "durationHours": 0.83,
+    "priceUSD": 0,
+    "rating": 4.7,
+    "ratingCount": 1297,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Survey common AWS infrastructure and service categories through a sample architecture.",
+    "outcomes": [
+      "Practice cloud-aws"
+    ],
+    "careerTags": [
+      "devops-engineer"
+    ],
+    "url": "https://www.udemy.com/frontends-course-landing-page/en/course/overview-of-aws-services/",
+    "updatedYear": 2026,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-terraform",
+    "title": "Hands-on Terraform Foundations",
+    "provider": "Udemy",
+    "track": "cloud-devops",
+    "subGroup": "Kubernetes & Terraform",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "terraform",
+      "cloud-aws"
+    ],
+    "prerequisites": [
+      "cloud-aws"
+    ],
+    "durationHours": 1.5,
+    "priceUSD": 0,
+    "rating": 4.6,
+    "ratingCount": 897,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 1,
+    "description": "Practice infrastructure as code by provisioning an example AWS development environment.",
+    "outcomes": [
+      "Practice terraform, cloud-aws"
+    ],
+    "careerTags": [
+      "devops-engineer"
+    ],
+    "url": "https://www.udemy.com/course/hands-on-terraform/",
+    "updatedYear": 2025,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Course videos are listed as free. Creating AWS resources during practice can incur separate cloud charges."
+  },
+  {
+    "id": "verified-udemy-kubernetes",
+    "title": "Kubernetes Fundamentals For Beginners (Hands-on)",
+    "provider": "Udemy",
+    "track": "cloud-devops",
+    "subGroup": "Kubernetes & Terraform",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "kubernetes",
+      "docker-basics"
+    ],
+    "prerequisites": [],
+    "durationHours": 1.5,
+    "priceUSD": 0,
+    "rating": 4.4,
+    "ratingCount": 392,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Learn basic container orchestration, image creation and service scaling.",
+    "outcomes": [
+      "Practice kubernetes, docker-basics"
+    ],
+    "careerTags": [
+      "devops-engineer"
+    ],
+    "url": "https://www.udemy.com/course/kubernetes-for-beginners-ganesh-velrajan/",
+    "updatedYear": 2025,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-figma-web",
+    "title": "Learn How to Design a Website in Figma",
+    "provider": "Udemy",
+    "track": "design",
+    "subGroup": "Figma & Wireframing",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "figma"
+    ],
+    "prerequisites": [],
+    "durationHours": 1.92,
+    "priceUSD": 0,
+    "rating": 4.6,
+    "ratingCount": 824,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Practice designing web interfaces with Figma.",
+    "outcomes": [
+      "Practice figma"
+    ],
+    "careerTags": [
+      "product-designer"
+    ],
+    "url": "https://www.udemy.com/course/learn-how-to-design-a-website-in-figma/",
+    "updatedYear": 2021,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-figma-motion",
+    "title": "The Ultimate Figma Prototyping & Animation Course",
+    "provider": "Udemy",
+    "track": "design",
+    "subGroup": "Figma & Wireframing",
+    "level": "Intermediate",
+    "format": "Video",
+    "skills": [
+      "figma"
+    ],
+    "prerequisites": [
+      "figma"
+    ],
+    "durationHours": 1.5,
+    "priceUSD": 0,
+    "rating": 4.3,
+    "ratingCount": 114,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Practice interaction design, prototype transitions and animation techniques in Figma.",
+    "outcomes": [
+      "Practice figma"
+    ],
+    "careerTags": [
+      "product-designer"
+    ],
+    "url": "https://www.udemy.com/course/the-ultimate-figma-prototyping-animation-course/",
+    "updatedYear": 2025,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-flutter101",
+    "title": "Flutter 101-Your Ultimate Guide to Flutter Development",
+    "provider": "Udemy",
+    "track": "cross-platform",
+    "subGroup": "Flutter & Dart",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "flutter"
+    ],
+    "prerequisites": [],
+    "durationHours": 1.9,
+    "priceUSD": 0,
+    "rating": 4.1,
+    "ratingCount": 189,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "An introduction to Flutter for developing apps across mobile and web.",
+    "outcomes": [
+      "Practice flutter"
+    ],
+    "careerTags": [
+      "crossplatform-developer"
+    ],
+    "url": "https://www.udemy.com/course/flutter-101/",
+    "updatedYear": 2023,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free learning access when reviewed; prices and ratings can change. Certificate availability is not assumed."
+  },
+  {
+    "id": "verified-udemy-flutter-intro",
+    "title": "Introduction to Flutter",
+    "provider": "Udemy",
+    "track": "cross-platform",
+    "subGroup": "Flutter & Dart",
+    "level": "Beginner",
+    "format": "Video",
+    "skills": [
+      "flutter"
+    ],
+    "prerequisites": [],
+    "durationHours": 2.85,
+    "priceUSD": 0,
+    "rating": 4.3,
+    "ratingCount": 475,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Learn introductory Flutter concepts and basic mobile app interface construction.",
+    "outcomes": [
+      "Practice flutter"
+    ],
+    "careerTags": [
+      "crossplatform-developer"
+    ],
+    "url": "https://www.udemy.com/course/introduction-to-flutter/",
+    "updatedYear": 2020,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free access. Course last updated in 2020; compare examples with current Flutter documentation."
+  },
+  {
+    "id": "verified-udemy-react-native-game",
+    "title": "Build Your Own Mobile App Game",
+    "provider": "Udemy",
+    "track": "cross-platform",
+    "subGroup": "React Native",
+    "level": "Beginner",
+    "format": "Project-based",
+    "skills": [
+      "react-native",
+      "javascript"
+    ],
+    "prerequisites": [
+      "javascript"
+    ],
+    "durationHours": 1.9,
+    "priceUSD": 0,
+    "rating": 5,
+    "ratingCount": 3,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 1,
+    "description": "Code a word tile game to practice React Native and JavaScript for mobile development.",
+    "outcomes": [
+      "Practice react-native, javascript"
+    ],
+    "careerTags": [
+      "crossplatform-developer"
+    ],
+    "url": "https://www.udemy.com/course/build-your-own-mobile-app-in-2-hours/",
+    "updatedYear": 2025,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Provider page listed free access; the rating is based on only three reviews."
+  },
+  {
+    "id": "verified-ms-cloud",
+    "title": "Introduction to Cloud Infrastructure: Describe cloud concepts",
+    "provider": "Microsoft Learn",
+    "track": "cloud-devops",
+    "subGroup": "Cloud Basics",
+    "level": "Beginner",
+    "format": "Interactive",
+    "skills": [
+      "cloud-computing"
+    ],
+    "prerequisites": [],
+    "durationHours": 0.93,
+    "priceUSD": 0,
+    "rating": 0,
+    "ratingCount": 0,
+    "language": "English",
+    "hasCertificate": false,
+    "projectsCount": 0,
+    "description": "Study general cloud concepts, deployment models and cloud service categories using Azure examples.",
+    "outcomes": [
+      "Distinguish common cloud service and deployment models."
+    ],
+    "careerTags": [
+      "devops-engineer"
+    ],
+    "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+    "updatedYear": 0,
+    "sourceStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T00:00:00.000Z",
+    "verificationNotes": "Public cloud concepts path; reported duration 56 minutes. No star rating or update year published. Azure certification is separate."
+  }
+]

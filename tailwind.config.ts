@@ -9,6 +9,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontSize: {
+        xs: ["0.875rem", { lineHeight: "1.25rem" }],
+      },
       colors: {
         background: "var(--background)",
         surface: "var(--surface)",
@@ -20,18 +23,23 @@ const config: Config = {
           soft: "var(--accent-soft)",
           hover: "var(--accent-hover)",
         },
+        button: {
+          DEFAULT: "var(--button-bg)",
+          foreground: "var(--button-foreground)",
+          hover: "var(--button-hover)",
+        },
         success: "var(--success)",
         warning: "var(--warning)",
         danger: "var(--danger)",
       },
       borderRadius: {
-        card: "12px",
-        input: "8px",
+        card: "18px",
+        input: "10px",
         button: "8px",
         badge: "9999px",
       },
       maxWidth: {
-        content: "1120px",
+        content: "1440px",
       },
       letterSpacing: {
         tightest: "-0.03em",

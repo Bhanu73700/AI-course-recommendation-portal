@@ -3,11 +3,12 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
 import { useAppStore } from "@/store/useAppStore";
 import { ThemeToggle } from "./ThemeToggle";
 import { TrackSwitcher } from "./TrackSwitcher";
 import { Button } from "@/components/ui/button";
-import { Compass, Sparkles, Bookmark, Menu } from "lucide-react";
+import { ArrowUpRight, Bookmark, Compass, Sparkles, UserRound } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -17,159 +18,164 @@ import {
 } from "@/components/ui/sheet";
 
 const NAV_LINKS = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/courses", label: "Catalog" },
-  { href: "/recommendations", label: "Recommendations" },
-  { href: "/skill-gap", label: "Skill Gap" },
-  { href: "/roadmap", label: "Roadmap" },
-  { href: "/resume", label: "Resume" },
+  { href: "/dashboard", label: "My learning" },
+  { href: "/courses", label: "Explore" },
+  { href: "/recommendations", label: "For you" },
+  { href: "/roadmap", label: "Career map" },
+  { href: "/skill-gap", label: "Skill profile" },
   { href: "/progress", label: "Progress" },
-  { href: "/assistant", label: "AI Assistant" },
-  { href: "/about", label: "About" },
+  { href: "/wishlist", label: "Saved courses" },
+  { href: "/resume", label: "Resume review" },
+  { href: "/assistant", label: "AI studio" },
+  { href: "/about", label: "About CourseAI" },
 ];
+
+const PRIMARY_LINKS = NAV_LINKS.slice(0, 4);
 
 export function Navbar() {
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
   const { wishlist, assessment, hasHydrated } = useAppStore();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [isScrolled, setIsScrolled] = React.useState(false);
 
   const wishlistCount = hasHydrated ? wishlist.length : 0;
+  const pathActionLabel = assessment ? "Refresh my path" : "Build my path";
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  React.useEffect(() => {
+    const updateScrollState = () => setIsScrolled(!reduceMotion && window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, [reduceMotion]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
-      <div className="max-w-content mx-auto flex h-14 items-center justify-between px-4 sm:px-6">
-        {/* Brand / Logo */}
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="h-7 w-7 rounded-lg bg-accent text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm">
-              CA
-            </div>
-            <div className="flex items-baseline gap-1">
-              <span className="font-semibold text-base tracking-tight text-foreground">CourseAI</span>
-              <span className="text-[10px] text-muted font-mono tracking-wider uppercase">MVP</span>
-            </div>
-          </Link>
+    <header className="floating-navbar-shell">
+      <div className={`floating-navbar${isScrolled ? " is-scrolled" : ""}`}>
+        <Link href="/" className="navbar-brand" aria-label="CourseAI home">
+          <span className="navbar-brand-icon" aria-hidden="true">
+            <Compass className="h-[18px] w-[18px]" />
+          </span>
+          <span className="navbar-brand-name">CourseAI</span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 text-sm font-medium">
-            {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-2.5 py-1.5 rounded-button text-xs transition-colors ${
-                    isActive
-                      ? "text-foreground bg-surface font-semibold"
-                      : "text-muted hover:text-foreground hover:bg-surface/60"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+        <nav aria-label="Primary navigation" className="navbar-link-track">
+          {PRIMARY_LINKS.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className="navbar-link"
+              >
+                {active &&
+                  (reduceMotion ? (
+                    <span className="navbar-active-pill" aria-hidden="true" />
+                  ) : (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      className="navbar-active-pill"
+                      transition={{ type: "spring", stiffness: 440, damping: 36 }}
+                      aria-hidden="true"
+                    />
+                  ))}
+                <span className="navbar-link-label">{link.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2">
-          {/* Wishlist Link */}
-          <Link href="/wishlist" className="relative hidden sm:inline-flex">
-            <Button variant="ghost" size="icon" className="w-8 h-8 text-muted hover:text-foreground" aria-label="View Wishlist">
-              <Bookmark className="h-4 w-4" />
-              {wishlistCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[9px] font-semibold text-white">
-                  {wishlistCount}
-                </span>
-              )}
-            </Button>
-          </Link>
-
-          {/* Track Switcher */}
-          <div className="hidden sm:block">
+        <div className="navbar-actions">
+          <div className="navbar-desktop-track">
             <TrackSwitcher />
           </div>
 
-          {/* Theme Toggle */}
-          <ThemeToggle />
-
-          {/* Assessment CTA */}
-          <Link href="/onboarding" className="hidden md:inline-flex">
-            <Button size="sm" variant={assessment ? "secondary" : "primary"} className="gap-1.5 text-xs h-8">
-              <Sparkles className="h-3 w-3" />
-              {assessment ? "Retake Assessment" : "Start Assessment"}
-            </Button>
+          <Link
+            href="/wishlist"
+            className="navbar-icon-button navbar-bookmark"
+            aria-label={`View saved courses${wishlistCount ? ` (${wishlistCount})` : ""}`}
+            title="Saved courses"
+          >
+            <Bookmark className="h-[17px] w-[17px]" aria-hidden="true" />
+            {wishlistCount > 0 && (
+              <span className="navbar-bookmark-count" aria-hidden="true">
+                {wishlistCount}
+              </span>
+            )}
           </Link>
 
-          {/* Mobile Sheet Trigger */}
+          <ThemeToggle />
+
+          <Link
+            href="/onboarding"
+            className="navbar-cta"
+            aria-label={pathActionLabel}
+          >
+            <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{pathActionLabel}</span>
+          </Link>
+
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden w-8 h-8" aria-label="Open menu">
-                <Menu className="h-4 w-4" />
+              <Button
+                variant="ghost"
+                size="icon"
+                className="navbar-profile-trigger navbar-icon-button"
+                aria-label="Open profile and destinations"
+                title="Profile and destinations"
+              >
+                <UserRound className="h-[17px] w-[17px]" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72 p-6 flex flex-col justify-between">
+            <SheetContent
+              side="right"
+              className="navbar-menu-sheet flex w-80 max-w-[calc(100vw-2rem)] flex-col justify-between overflow-y-auto p-6"
+            >
               <div className="space-y-6">
-                <SheetHeader className="text-left pb-2 border-b border-border">
-                  <SheetTitle className="flex items-center gap-2 text-base">
-                    <div className="h-6 w-6 rounded bg-accent text-white flex items-center justify-center font-bold text-xs">
-                      CA
-                    </div>
-                    CourseAI
+                <SheetHeader className="border-b border-border pb-4 text-left">
+                  <SheetTitle className="flex items-center gap-3 text-base">
+                    <span className="navbar-menu-mark" aria-hidden="true">
+                      <Compass className="h-4 w-4" />
+                    </span>
+                    <span>CourseAI</span>
                   </SheetTitle>
                 </SheetHeader>
-
-                <div className="space-y-1">
-                  <div className="text-[11px] font-mono uppercase text-muted tracking-label px-2 py-1">
-                    Select Track
-                  </div>
-                  <div className="px-2">
-                    <TrackSwitcher />
-                  </div>
-                </div>
-
-                <nav className="flex flex-col space-y-1">
-                  <div className="text-[11px] font-mono uppercase text-muted tracking-label px-2 py-1">
-                    Pages
-                  </div>
-                  {NAV_LINKS.map((link) => {
-                    const isActive = pathname === link.href;
-                    return (
+                <div>
+                  <p className="eyebrow px-3 pb-2">Your learning journey</p>
+                  <nav aria-label="All destinations" className="flex flex-col gap-1">
+                    {NAV_LINKS.map((link) => (
                       <Link
                         key={link.href}
                         href={link.href}
                         onClick={() => setMobileOpen(false)}
-                        className={`px-3 py-2 rounded-button text-sm transition-colors ${
-                          isActive
-                            ? "bg-accent-soft text-accent font-medium"
-                            : "text-muted hover:text-foreground hover:bg-surface"
-                        }`}
+                        aria-current={isActive(link.href) ? "page" : undefined}
+                        className="navbar-menu-link"
                       >
-                        {link.label}
+                        <span>{link.label}</span>
+                        {link.href === "/wishlist" && wishlistCount > 0 && (
+                          <span className="navbar-menu-count">{wishlistCount}</span>
+                        )}
                       </Link>
-                    );
-                  })}
-                  <Link
-                    href="/wishlist"
-                    onClick={() => setMobileOpen(false)}
-                    className="px-3 py-2 rounded-button text-sm text-muted hover:text-foreground hover:bg-surface flex items-center justify-between"
-                  >
-                    <span>Wishlist</span>
-                    {wishlistCount > 0 && (
-                      <span className="rounded-full bg-accent text-white text-[10px] px-2 py-0.5 font-medium">
-                        {wishlistCount}
-                      </span>
-                    )}
-                  </Link>
-                </nav>
+                    ))}
+                  </nav>
+                </div>
+                <div className="space-y-2 border-t border-border pt-5">
+                  <p className="eyebrow px-1">Current focus</p>
+                  <TrackSwitcher />
+                </div>
               </div>
-
-              <div className="pt-4 border-t border-border">
-                <Link href="/onboarding" onClick={() => setMobileOpen(false)}>
-                  <Button className="w-full text-xs gap-1.5">
-                    <Compass className="h-3.5 w-3.5" />
-                    {assessment ? "Retake Assessment" : "Take Assessment"}
-                  </Button>
+              <div className="border-t border-border pt-5">
+                <Link
+                  href="/onboarding"
+                  onClick={() => setMobileOpen(false)}
+                  className="navbar-menu-cta"
+                >
+                  <Compass className="h-4 w-4" aria-hidden="true" />
+                  <span>{pathActionLabel}</span>
+                  <ArrowUpRight className="ml-auto h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </SheetContent>

@@ -9,7 +9,6 @@ import { recommend } from "@/lib/recommend";
 import { RecommendationCard } from "@/components/recommend/RecommendationCard";
 import { WhyThis } from "@/components/recommend/WhyThis";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import {
@@ -24,14 +23,14 @@ import {
   SlidersHorizontal,
   Compass,
   Zap,
-  Award,
   Layers,
   CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 import { Assessment, Level } from "@/types";
 
 export default function RecommendationsPage() {
-  const { assessment, track, setAssessment, hasHydrated } = useAppStore();
+  const { assessment, track, setAssessment } = useAppStore();
   const [activeTab, setActiveTab] = React.useState<"all" | "fastest" | "free" | "projects">("all");
   const [isAdjustOpen, setIsAdjustOpen] = React.useState(false);
 
@@ -61,11 +60,14 @@ export default function RecommendationsPage() {
   const [tempHours, setTempHours] = React.useState(effectiveAssessment.hoursPerWeek);
   const [tempLevel, setTempLevel] = React.useState<Level>(effectiveAssessment.currentLevel);
 
-  React.useEffect(() => {
-    setTempBudget(effectiveAssessment.budgetUSD);
-    setTempHours(effectiveAssessment.hoursPerWeek);
-    setTempLevel(effectiveAssessment.currentLevel);
-  }, [effectiveAssessment]);
+  const handleAdjustOpenChange = (open: boolean) => {
+    if (open) {
+      setTempBudget(effectiveAssessment.budgetUSD);
+      setTempHours(effectiveAssessment.hoursPerWeek);
+      setTempLevel(effectiveAssessment.currentLevel);
+    }
+    setIsAdjustOpen(open);
+  };
 
   const handleApplyPreferences = () => {
     setAssessment({
@@ -102,35 +104,35 @@ export default function RecommendationsPage() {
   }, [recommendations, activeTab]);
 
   return (
-    <div className="space-y-6">
-      {/* Hero Line */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-4">
+    <div className="space-y-10 pb-8">
+      <div className="flex flex-col justify-between gap-5 border-b border-border pb-6 sm:flex-row sm:items-end">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-soft text-accent border border-accent/20 text-xs font-medium mb-1.5">
-            <Sparkles className="h-3 w-3" />
-            <span>Target Role: {activeRole.title}</span>
+          <div className="eyebrow flex items-center gap-2">
+            <Sparkles className="h-3.5 w-3.5" />
+            {assessment ? `A considered shortlist for ${activeRole.title}` : `A sample shortlist for ${activeRole.title}`}
           </div>
-
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tightest text-foreground">
-            Top Course Matches
+          <h1 className="display-title mt-3 max-w-3xl text-4xl leading-tight sm:text-5xl">
+            Find the course that moves you forward.
           </h1>
-          <p className="text-xs text-muted mt-0.5">
-            Ranked deterministically for your {effectiveAssessment.currentLevel} level and {effectiveAssessment.hoursPerWeek} hrs/week commitment.
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+            {assessment
+              ? `Ranked for your ${effectiveAssessment.currentLevel} level and ${effectiveAssessment.hoursPerWeek} hours a week. Every match comes with a clear reason.`
+              : "Explore how course matching works, then build your profile to personalize this shortlist."}
           </p>
         </div>
 
         {/* Adjust Preferences Sheet */}
-        <Sheet open={isAdjustOpen} onOpenChange={setIsAdjustOpen}>
+        <Sheet open={isAdjustOpen} onOpenChange={handleAdjustOpenChange}>
           <SheetTrigger asChild>
-            <Button variant="outline" size="sm" className="text-xs gap-1.5 h-9 self-start sm:self-center">
+            <Button variant="outline" size="sm" className="h-10 gap-2 self-start rounded-full px-4 text-xs sm:self-center">
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span>Adjust Preferences</span>
+              <span>Shape my shortlist</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-80 sm:w-96 p-6 flex flex-col justify-between">
+          <SheetContent side="right" className="flex w-80 flex-col justify-between p-6 sm:w-96">
             <div className="space-y-6">
-              <SheetHeader className="text-left pb-3 border-b border-border">
-                <SheetTitle className="text-base">Live Scoring Adjustments</SheetTitle>
+              <SheetHeader className="border-b border-border pb-3 text-left">
+                <SheetTitle className="font-serif text-xl">Shape your shortlist</SheetTitle>
               </SheetHeader>
 
               {/* Budget */}
@@ -178,7 +180,7 @@ export default function RecommendationsPage() {
                       onClick={() => setTempLevel(lvl)}
                       className={`py-1.5 text-xs rounded-md border text-center transition-colors ${
                         tempLevel === lvl
-                          ? "bg-accent text-white border-accent font-medium"
+                          ? "bg-accent text-background border-accent font-medium"
                           : "bg-surface border-border text-muted hover:text-foreground"
                       }`}
                     >
@@ -196,57 +198,82 @@ export default function RecommendationsPage() {
         </Sheet>
       </div>
 
-      {/* Transparent Formula Explain Collapsible */}
-      <WhyThis />
+      {!assessment && (
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-accent/20 bg-accent-soft/45 px-5 py-4 sm:flex-row sm:items-center">
+          <p className="text-xs leading-5 text-foreground/80">
+            <span className="font-semibold text-foreground">Preview mode.</span> These rankings use starter preferences, not a completed learner profile.
+          </p>
+          <Link href="/onboarding" className="shrink-0 text-xs font-semibold text-accent hover:underline">
+            Personalize my matches <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
+          </Link>
+        </div>
+      )}
 
-      {/* Curated Sub-Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 border-b border-border/80 pb-3">
+      <section className="rounded-[1.5rem] border border-border bg-surface px-4 py-4 sm:px-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="eyebrow">Choose your lens</p>
+          </div>
+          <div role="group" aria-label="Recommendation focus" className="flex flex-wrap gap-1.5">
         <button
+          aria-pressed={activeTab === "all"}
           onClick={() => setActiveTab("all")}
-          className={`px-3 py-1.5 rounded-full text-xs transition-colors flex items-center gap-1.5 ${
+          className={`rounded-full px-3 py-2 text-xs transition-colors flex items-center gap-1.5 ${
             activeTab === "all"
-              ? "bg-foreground text-background font-semibold"
-              : "bg-surface border border-border text-muted hover:text-foreground"
+              ? "bg-accent text-background font-semibold"
+              : "border border-border bg-surface text-muted hover:text-foreground"
           }`}
         >
-          <span>Best Overall ({recommendations.length})</span>
+          <span>Best fit</span>
         </button>
 
         <button
+          aria-pressed={activeTab === "fastest"}
           onClick={() => setActiveTab("fastest")}
-          className={`px-3 py-1.5 rounded-full text-xs transition-colors flex items-center gap-1.5 ${
+          className={`rounded-full px-3 py-2 text-xs transition-colors flex items-center gap-1.5 ${
             activeTab === "fastest"
-              ? "bg-foreground text-background font-semibold"
-              : "bg-surface border border-border text-muted hover:text-foreground"
+              ? "bg-accent text-background font-semibold"
+              : "border border-border bg-surface text-muted hover:text-foreground"
           }`}
         >
           <Zap className="h-3 w-3" />
-          <span>Fastest Path</span>
+          <span>Quickest</span>
         </button>
 
         <button
+          aria-pressed={activeTab === "free"}
           onClick={() => setActiveTab("free")}
-          className={`px-3 py-1.5 rounded-full text-xs transition-colors flex items-center gap-1.5 ${
+          className={`rounded-full px-3 py-2 text-xs transition-colors flex items-center gap-1.5 ${
             activeTab === "free"
-              ? "bg-foreground text-background font-semibold"
-              : "bg-surface border border-border text-muted hover:text-foreground"
+              ? "bg-accent text-background font-semibold"
+              : "border border-border bg-surface text-muted hover:text-foreground"
           }`}
         >
           <CheckCircle2 className="h-3 w-3" />
-          <span>Best Free Options</span>
+          <span>Free</span>
         </button>
 
         <button
+          aria-pressed={activeTab === "projects"}
           onClick={() => setActiveTab("projects")}
-          className={`px-3 py-1.5 rounded-full text-xs transition-colors flex items-center gap-1.5 ${
+          className={`rounded-full px-3 py-2 text-xs transition-colors flex items-center gap-1.5 ${
             activeTab === "projects"
-              ? "bg-foreground text-background font-semibold"
-              : "bg-surface border border-border text-muted hover:text-foreground"
+              ? "bg-accent text-background font-semibold"
+              : "border border-border bg-surface text-muted hover:text-foreground"
           }`}
         >
           <Layers className="h-3 w-3" />
-          <span>Best for Portfolio Projects</span>
+          <span>Hands-on</span>
         </button>
+          </div>
+        </div>
+      </section>
+
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <p className="eyebrow">Your course shortlist</p>
+          <p className="mt-1 text-xs text-muted">{filteredRecs.length} courses, sorted by your selected focus.</p>
+        </div>
       </div>
 
       {/* Ranked List */}
@@ -257,6 +284,7 @@ export default function RecommendationsPage() {
               key={rec.course.id}
               recommendation={rec}
               rank={index + 1}
+              featured={index === 0 && activeTab === "all"}
             />
           ))}
         </div>
@@ -277,6 +305,10 @@ export default function RecommendationsPage() {
           </Button>
         </div>
       )}
+
+      <div className="border-t border-border pt-5">
+        <WhyThis />
+      </div>
     </div>
   );
 }

@@ -57,7 +57,7 @@ export function ResumeReport({ analysis, roleTitle }: ResumeReportProps) {
       </div>
 
       {/* Detected Skills */}
-      <div className="rounded-card border border-border bg-background p-5 space-y-3">
+      <div className="rounded-card border border-border bg-surface p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h4 className="font-semibold text-sm text-foreground">
@@ -103,7 +103,7 @@ export function ResumeReport({ analysis, roleTitle }: ResumeReportProps) {
 
       {/* Gaps versus Role */}
       {analysis.gapsVersusRole.length > 0 && (
-        <div className="rounded-card border border-border bg-background p-5 space-y-3">
+        <div className="rounded-card border border-border bg-surface p-5 space-y-3">
           <h4 className="font-semibold text-sm text-foreground">
             Missing Skills for {roleTitle} ({analysis.gapsVersusRole.length})
           </h4>
@@ -154,7 +154,7 @@ export function ResumeReport({ analysis, roleTitle }: ResumeReportProps) {
       )}
 
       {/* Score Checklist */}
-      <div className="rounded-card border border-border bg-background p-5 space-y-3">
+      <div className="rounded-card border border-border bg-surface p-5 space-y-3">
         <h4 className="font-semibold text-sm text-foreground">
           Evaluation Checklist ({analysis.score}/100)
         </h4>
