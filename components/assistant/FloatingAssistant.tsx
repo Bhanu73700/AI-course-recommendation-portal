@@ -1,7 +1,8 @@
+
 "use client";
 
 import * as React from "react";
-import { MessageSquare, X } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { ChatPanel } from "./ChatPanel";
 import { Button } from "@/components/ui/button";
 
@@ -12,16 +13,10 @@ export function FloatingAssistant() {
     <div className="fixed bottom-[5.75rem] right-4 z-40 no-print sm:bottom-6 sm:right-6">
       {isOpen ? (
         <div className="relative flex h-[520px] max-h-[75vh] w-[calc(100vw-2rem)] max-w-[360px] flex-col shadow-2xl animate-in fade-in zoom-in-95 duration-150 sm:h-[520px] sm:max-h-[80vh] sm:w-[420px]">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsOpen(false)}
-            className="absolute top-2.5 right-12 z-50 h-7 w-7 text-muted hover:text-foreground"
-            aria-label="Close assistant panel"
-          >
-            <X className="h-4 w-4" />
-          </Button>
-          <ChatPanel isFloating={true} />
+          <ChatPanel
+            isFloating={true}
+            onClose={() => setIsOpen(false)}
+          />
         </div>
       ) : (
         <Button

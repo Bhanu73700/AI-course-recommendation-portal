@@ -2,34 +2,75 @@ import { Course, ResumeAnalysis, Role } from "@/types";
 import { SKILLS_MASTER } from "@/data/skills";
 
 const ACTION_VERBS = [
-  "built", "developed", "architected", "engineered", "implemented", "designed",
-  "optimized", "deployed", "spearheaded", "reduced", "increased", "created",
-  "automated", "maintained", "refactored", "integrated", "led", "scaled"
+  "built",
+  "developed",
+  "architected",
+  "engineered",
+  "implemented",
+  "designed",
+  "optimized",
+  "deployed",
+  "spearheaded",
+  "reduced",
+  "increased",
+  "created",
+  "automated",
+  "maintained",
+  "refactored",
+  "integrated",
+  "led",
+  "scaled",
 ];
 
+const AMBIGUOUS_ALIASES = new Set([
+  "next",
+  "components",
+  "lambdas",
+  "generics",
+  "release",
+  "services",
+  "activity",
+  "room",
+  "rest",
+  "ml",
+  "di",
+  "js",
+  "ts",
+  "node",
+  "compose",
+  "grid",
+  "perf",
+]);
+
 export function extractSkillsFromText(text: string): string[] {
-  const normalized = text.toLowerCase();
+  // Remove URLs so a GitHub link alone does not count as Git experience.
+  const normalized = text
+    .toLowerCase()
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/\bwww\.\S+/g, " ");
+
   const detectedSlugs = new Set<string>();
 
   for (const item of SKILLS_MASTER) {
-    // Check main slug
-    const slugRegex = new RegExp(`\\b${escapeRegExp(item.slug)}\\b`, "i");
-    if (slugRegex.test(normalized)) {
-      detectedSlugs.add(item.slug);
-      continue;
-    }
+    const candidates = [
+      item.slug,
+      item.name,
+      ...item.aliases.filter(
+        (alias) => !AMBIGUOUS_ALIASES.has(alias.toLowerCase().trim()),
+      ),
+    ];
 
-    // Check name
-    const nameRegex = new RegExp(`\\b${escapeRegExp(item.name.toLowerCase())}\\b`, "i");
-    if (nameRegex.test(normalized)) {
-      detectedSlugs.add(item.slug);
-      continue;
-    }
+    for (const candidate of candidates) {
+      const term = candidate.toLowerCase().trim();
 
-    // Check aliases
-    for (const alias of item.aliases) {
-      const aliasRegex = new RegExp(`\\b${escapeRegExp(alias.toLowerCase())}\\b`, "i");
-      if (aliasRegex.test(normalized)) {
+      if (!term) continue;
+
+      const regex = new RegExp(
+        `(^|[^a-z0-9])${escapeRegExp(term)}(?=$|[^a-z0-9])`,
+        "i",
+      );
+
+      if (regex.test(normalized)) {
         detectedSlugs.add(item.slug);
         break;
       }
@@ -46,22 +87,38 @@ function escapeRegExp(string: string): string {
 export function analyzeResumeText(
   text: string,
   targetRole: Role,
-  allCourses: Course[]
+  allCourses: Course[],
 ): ResumeAnalysis {
   const normalized = text.toLowerCase();
   const words = text.split(/\s+/).filter(Boolean);
   const wordCount = words.length;
 
   // 1. Detect sections
-  const hasEducation = /(education|academics|university|college|bachelor|master|degree|gpa)/i.test(normalized);
-  const hasExperience = /(experience|employment|work history|internship|roles|career)/i.test(normalized);
-  const hasProjects = /(projects|portfolio|personal projects|open source|capstone)/i.test(normalized);
-  const hasSkills = /(skills|technical skills|proficiencies|technologies|tools|stack)/i.test(normalized);
+  const hasEducation =
+    /(education|academics|university|college|bachelor|master|degree|gpa)/i.test(
+      normalized,
+    );
+  const hasExperience =
+    /(experience|employment|work history|internship|roles|career)/i.test(
+      normalized,
+    );
+  const hasProjects =
+    /(projects|portfolio|personal projects|open source|capstone)/i.test(
+      normalized,
+    );
+  const hasSkills =
+    /(skills|technical skills|proficiencies|technologies|tools|stack)/i.test(
+      normalized,
+    );
 
   // 2. Signals
   const hasEmail = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(text);
-  const hasGithubOrLinks = /(github\.com|gitlab\.com|linkedin\.com|https?:\/\/|portfolio)/i.test(text);
-  const hasQuantifiedMetrics = /\b\d+(\.\d+)?%|\b\d+x\b|\b\$\d+|\b\d+\s*(users|clients|ms|seconds|fps|stars|downloads|hours)\b/i.test(text);
+  const hasGithubOrLinks =
+    /(github\.com|gitlab\.com|linkedin\.com|https?:\/\/|portfolio)/i.test(text);
+  const hasQuantifiedMetrics =
+    /\b\d+(\.\d+)?%|\b\d+x\b|\b\$\d+|\b\d+\s*(users|clients|ms|seconds|fps|stars|downloads|hours)\b/i.test(
+      text,
+    );
 
   let actionVerbsCount = 0;
   for (const verb of ACTION_VERBS) {
@@ -120,30 +177,56 @@ export function analyzeResumeText(
     },
   ];
 
-  const totalScore = checklist.reduce((sum, item) => sum + (item.passed ? item.points : 0), 0);
+  const totalScore = checklist.reduce(
+    (sum, item) => sum + (item.passed ? item.points : 0),
+    0,
+  );
 
-  // 5. Gaps versus target role
+  // 5. Weighted role match and skill gaps
+  const matchedSkills: string[] = [];
   const gapsVersusRole: string[] = [];
+
+  let totalRequiredWeight = 0;
+  let matchedWeight = 0;
+
   for (const req of targetRole.requiredSkills) {
-    if (!detectedSet.has(req.skill.toLowerCase())) {
+    totalRequiredWeight += req.weight;
+
+    if (detectedSet.has(req.skill.toLowerCase())) {
+      matchedSkills.push(req.skill);
+      matchedWeight += req.weight;
+    } else {
       gapsVersusRole.push(req.skill);
     }
   }
 
+  const roleMatchScore =
+    totalRequiredWeight > 0
+      ? Math.round((matchedWeight / totalRequiredWeight) * 100)
+      : 0;
+
   // 6. Suggestions
   const suggestions: string[] = [];
   if (!hasQuantifiedMetrics) {
-    suggestions.push("Add at least 2 quantified bullet points to your projects (e.g. 'Improved response latency by 40%').");
+    suggestions.push(
+      "Add at least 2 quantified bullet points to your projects (e.g. 'Improved response latency by 40%').",
+    );
   }
   if (!hasGithubOrLinks) {
-    suggestions.push("Add links to your active GitHub repositories or live deployed web/Android demos.");
+    suggestions.push(
+      "Add links to your active GitHub repositories or live deployed web/Android demos.",
+    );
   }
   if (gapsVersusRole.length > 0) {
     const topGaps = gapsVersusRole.slice(0, 3).join(", ");
-    suggestions.push(`Close critical skill gaps for ${targetRole.title}: ${topGaps}.`);
+    suggestions.push(
+      `Close critical skill gaps for ${targetRole.title}: ${topGaps}.`,
+    );
   }
   if (actionVerbsCount < 3) {
-    suggestions.push("Replace passive language with assertive action verbs ('Engineered', 'Spearheaded', 'Optimized').");
+    suggestions.push(
+      "Replace passive language with assertive action verbs ('Engineered', 'Spearheaded', 'Optimized').",
+    );
   }
 
   // 7. Recommended courses for gaps
@@ -155,6 +238,8 @@ export function analyzeResumeText(
   return {
     detectedSkills,
     score: totalScore,
+    roleMatchScore,
+    matchedSkills,
     checklist,
     gapsVersusRole,
     suggestions,
